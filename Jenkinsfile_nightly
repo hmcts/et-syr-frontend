@@ -83,18 +83,83 @@ withNightlyPipeline(type, product, component) {
             } catch (Error) {
                 unstable(message: "${STAGE_NAME} is unstable: " + Error.toString())
             } finally {
-                publishHTML([
-                    allowMissing         : true,
-                    alwaysLinkToLastBuild: true,
-                    keepAll              : true,
-                    reportDir            : 'smoke-output/reports',
-                    reportFiles          : 'index.html',
-                    reportName           : 'ET Smoke Test Report'
-            ])
-            steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'smoke-output/**'
+              publishHTML([
+                allowMissing         : true,
+                alwaysLinkToLastBuild: true,
+                keepAll              : true,
+                reportDir            : 'playwright-report',
+                reportFiles          : 'index.html',
+                reportName           : 'ET Smoke test report'
+              ])
+              steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
             }
         }
+        stage('Accessibility') {
+          withEnv(['ENABLE_ACCESSIBILITY_AUDIT=true']) {
+            yarnBuilder.yarn('test:accessibility')
+          }
+          publishHTML([
+            allowMissing         : true,
+            alwaysLinkToLastBuild: true,
+            keepAll              : true,
+            reportDir            : 'playwright-report',
+            reportFiles          : 'index.html',
+            reportName           : 'Accessibility results'
+          ])
+          steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
+        }
+      stage('Functional SYR UI tests chromium') {
+        try {
+          yarnBuilder.yarn('test:functional-chromium')
+        } catch (Error) {
+          unstable(message: "${STAGE_NAME} is unstable: " + Error.toString())
+        } finally {
+          publishHTML([
+            allowMissing: true,
+            alwaysLinkToLastBuild: true,
+            keepAll: true,
+            reportDir: 'playwright-report',
+            reportFiles: 'index.html',
+            reportName: 'SYR-UI-TestChromiumReport'
+          ])
+          steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
+        }
+      }
+      stage('Functional SYR UI tests firefox') {
+        try {
+          yarnBuilder.yarn('test:functional-firefox')
+        } catch (Error) {
+          unstable(message: "${STAGE_NAME} is unstable: " + Error.toString())
+        } finally {
+          publishHTML([
+            allowMissing: true,
+            alwaysLinkToLastBuild: true,
+            keepAll: true,
+            reportDir: 'playwright-report',
+            reportFiles: 'index.html',
+            reportName: 'SYR-UI-TestFirefoxReport'
+          ])
+          steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
+        }
+      }
+      stage('Functional SYR UI tests webkit ') {
+        try {
+          yarnBuilder.yarn('test:functional-webkit')
+        } catch (Error) {
+          unstable(message: "${STAGE_NAME} is unstable: " + Error.toString())
+        } finally {
+          publishHTML([
+            allowMissing: true,
+            alwaysLinkToLastBuild: true,
+            keepAll: true,
+            reportDir: 'playwright-report',
+            reportFiles: 'index.html',
+            reportName: 'SYR-UI-TestWebkitReport'
+          ])
+          steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
+        }
+      }
     }
 
-    
+
 }

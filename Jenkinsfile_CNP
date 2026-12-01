@@ -94,22 +94,22 @@ withPipeline(type, product, component) {
                     allowMissing         : true,
                     alwaysLinkToLastBuild: true,
                     keepAll              : true,
-                    reportDir            : 'smoke-output/reports',
+                    reportDir            : 'playwright-report',
                     reportFiles          : 'index.html',
                     reportName           : 'ET Smoke Test Report'
     ])
-    steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'smoke-output/**'
+    steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
   }
 
   afterAlways('smoketest:aat') {
     publishHTML([
-                    allowMissing         : true,
-                    alwaysLinkToLastBuild: true,
-                    keepAll              : true,
-                    reportDir            : 'smoke-output/reports',
-                    reportFiles          : 'index.html',
-                    reportName           : 'ET Smoke Test Report'
+      allowMissing         : true,
+      alwaysLinkToLastBuild: true,
+      keepAll              : true,
+      reportDir            : 'playwright-report',
+      reportFiles          : 'index.html',
+      reportName           : 'ET Smoke test report'
     ])
-    steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'smoke-output/**'
+    steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
   }
 }

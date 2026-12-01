@@ -4,7 +4,7 @@ import { test } from '../fixtures/et.syr.test.fixtures';
 let caseNumber: string;
 let caseId: string;
 
-test.describe('ET3/Respondent Journey', () => {
+test.describe.serial('ET3/Respondent Journey', () => {
   test.use({
     storageState: users.etRespondent.sessionFile,
   });
@@ -16,7 +16,7 @@ test.describe('ET3/Respondent Journey', () => {
   test(
     'Validate ET3 Form start page and check case sensitivity',
     {
-      tag: ['@accessibility'],
+      tag: ['@accessibility', '@smoke'],
     },
     async ({ et3LoginPage, respondentCaseOverviewPage, respondentTaskListPage }) => {
       const respName = 'mrs test auto';

@@ -7,7 +7,6 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
-const smokeReportDir = 'smoke-output/reports';
 
 export default defineConfig({
   testDir: './',
@@ -16,13 +15,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 6 : undefined,
-  reporter: process.env.CI
-    ? [
-        ['list'],
-        ['html', { outputFolder: smokeReportDir, open: 'never' }],
-        ['junit', { outputFile: 'smoke-output/junit-result.xml' }],
-      ]
-    : 'html',
+  reporter: process.env.CI ? [['list'], ['html']] : 'html',
   timeout: 4 * 60 * 1000,
   expect: {
     timeout: 50 * 1000,
