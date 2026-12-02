@@ -48,3 +48,5 @@ src/test/end-to-end/functional-output/*
 .stryker-tmp
 reports/*
 .env
+/.tmp/
+/.sessions/

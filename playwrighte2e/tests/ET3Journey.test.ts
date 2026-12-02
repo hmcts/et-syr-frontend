@@ -6,7 +6,7 @@ let caseId: string;
 
 test.describe.serial('ET3/Respondent Journey', () => {
   test.use({
-    storageState: users.etRespondent.sessionFile,
+    storageState: users.etRespondent2.sessionFile,
   });
 
   test.beforeEach(async () => {
@@ -24,7 +24,7 @@ test.describe.serial('ET3/Respondent Journey', () => {
       const lastName = 'beCker';
 
       //Assign a claim to respondent
-      await et3LoginPage.processRespondentLogin(users.etRespondent);
+      await et3LoginPage.processRespondentLogin(users.etRespondent2);
       await et3LoginPage.replyToNewClaim(caseId, caseNumber, respName, firstName, lastName);
       await respondentCaseOverviewPage.validateRespondentCaseOverviewPage();
       await respondentTaskListPage.validateTaskListPage();
@@ -38,7 +38,7 @@ test.describe.serial('ET3/Respondent Journey', () => {
     },
     async ({ et3LoginPage }) => {
       //RET-5517
-      await et3LoginPage.processRespondentLogin(users.etRespondent);
+      await et3LoginPage.processRespondentLogin(users.etRespondent2);
       await et3LoginPage.replyToNewClaim(
         caseId,
         caseNumber,
@@ -59,7 +59,7 @@ test.describe.serial('ET3/Respondent Journey', () => {
       tag: ['@accessibility'],
     },
     async ({ et3LoginPage, browserUtils }) => {
-      await et3LoginPage.processRespondentLogin(users.etRespondent);
+      await et3LoginPage.processRespondentLogin(users.etRespondent2);
       await et3LoginPage.replyToNewClaim(
         caseId,
         caseNumber,
@@ -68,10 +68,10 @@ test.describe.serial('ET3/Respondent Journey', () => {
         CaseDetailsValues.claimantLastName
       );
 
-      const respondent2BrowserPage = await browserUtils.openNewBrowserContext(users.etRespondent2.sessionFile);
+      const respondent2BrowserPage = await browserUtils.openNewBrowserContext(users.etRespondent.sessionFile);
       const et3LoginPageForRespondent2 = new ET3LoginPage(respondent2BrowserPage);
 
-      await et3LoginPageForRespondent2.processRespondentLogin(users.etRespondent2);
+      await et3LoginPageForRespondent2.processRespondentLogin(users.etRespondent);
       await et3LoginPageForRespondent2.replyToClaimAsNewRespondent(
         caseId,
         caseNumber,
