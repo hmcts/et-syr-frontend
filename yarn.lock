@@ -11078,7 +11078,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"joi@npm:^17.13.9":
+"joi@npm:^17.6.0":
   version: 17.13.9
   resolution: "joi@npm:17.13.9"
   dependencies:
