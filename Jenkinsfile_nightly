@@ -88,18 +88,23 @@ withNightlyPipeline(type, product, component) {
             }
         }
         stage('Accessibility') {
-          withEnv(['ENABLE_ACCESSIBILITY_AUDIT=true']) {
-            yarnBuilder.yarn('test:accessibility')
+          try {
+            withEnv(['ENABLE_ACCESSIBILITY_AUDIT=true']) {
+              yarnBuilder.yarn('test:accessibility')
+            }
+          } catch (Error) {
+            unstable(message: "${STAGE_NAME} is unstable: " + Error.toString())
+          } finally {
+            publishHTML([
+              allowMissing         : true,
+              alwaysLinkToLastBuild: true,
+              keepAll              : true,
+              reportDir            : 'playwright-report',
+              reportFiles          : 'index.html',
+              reportName           : 'Accessibility results'
+            ])
+            steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
           }
-          publishHTML([
-            allowMissing         : true,
-            alwaysLinkToLastBuild: true,
-            keepAll              : true,
-            reportDir            : 'playwright-report',
-            reportFiles          : 'index.html',
-            reportName           : 'Accessibility results'
-          ])
-          steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'playwright-report/**'
         }
         stage('Functional SYR UI tests chromium') {
           try {
