@@ -199,8 +199,7 @@
     "uuid": "^14.0.0",
     "ip-address": "^10.7.5",
     "body-parser": "^2.4.0",
-    "zod": "4.6.6",
-    "ws": "^8.23.1"
+    "zod": "4.6.6"
   },
   "packageManager": "yarn@4.12.0"
 }
