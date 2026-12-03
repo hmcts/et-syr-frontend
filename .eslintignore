@@ -10,4 +10,4 @@ playwright-report/*
 # custom definition files
 /src/main/types/
 jest.*config.js
-/playwrighte2e/pages/createCaseThroughApi.ts
+/playwrighte2e
