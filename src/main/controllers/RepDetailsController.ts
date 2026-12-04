@@ -2,7 +2,7 @@ import { Response } from 'express';
 
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
-import { CaseWithId } from '../definitions/case';
+import { CaseWithId, RepResponseTypeOfRep } from '../definitions/case';
 import { PageUrls, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
@@ -23,15 +23,21 @@ export default class RepDetailsController {
         label: (l: AnyRecord): string => l.typeOfRepresentative,
         values: [
           { label: (l: AnyRecord): string => l.pleaseSelect, value: '' },
-          { label: (l: AnyRecord): string => l.employmentAdvisor, value: 'Employment Advisor' },
-          { label: (l: AnyRecord): string => l.citizensAdviceBureau, value: 'Citizens Advice Bureau' },
-          { label: (l: AnyRecord): string => l.freeRepresentationUnit, value: 'Free Representation Unit' },
-          { label: (l: AnyRecord): string => l.lawCentre, value: 'Law Centre' },
-          { label: (l: AnyRecord): string => l.tradeUnion, value: 'Trade Union' },
-          { label: (l: AnyRecord): string => l.solicitor, value: 'Solicitor' },
-          { label: (l: AnyRecord): string => l.privateIndividual, value: 'Private Individual' },
-          { label: (l: AnyRecord): string => l.tradeAssociation, value: 'Trade Association' },
-          { label: (l: AnyRecord): string => l.other, value: 'Other' },
+          { label: (l: AnyRecord): string => l.employmentAdvisor, value: RepResponseTypeOfRep.EMPLOYMENT_ADVISOR },
+          {
+            label: (l: AnyRecord): string => l.citizensAdviceBureau,
+            value: RepResponseTypeOfRep.CITIZENS_ADVICE_BUREAU,
+          },
+          {
+            label: (l: AnyRecord): string => l.freeRepresentationUnit,
+            value: RepResponseTypeOfRep.FREE_REPRESENTATION_UNIT,
+          },
+          { label: (l: AnyRecord): string => l.lawCentre, value: RepResponseTypeOfRep.LAW_CENTRE },
+          { label: (l: AnyRecord): string => l.tradeUnion, value: RepResponseTypeOfRep.TRADE_UNION },
+          { label: (l: AnyRecord): string => l.solicitor, value: RepResponseTypeOfRep.SOLICITOR },
+          { label: (l: AnyRecord): string => l.privateIndividual, value: RepResponseTypeOfRep.PRIVATE_INDIVIDUAL },
+          { label: (l: AnyRecord): string => l.tradeAssociation, value: RepResponseTypeOfRep.TRADE_ASSOCIATION },
+          { label: (l: AnyRecord): string => l.other, value: RepResponseTypeOfRep.OTHER },
         ],
         validator: isOptionSelected,
       },
