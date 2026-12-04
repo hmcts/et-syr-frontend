@@ -17,8 +17,8 @@ export default class RepDetailsController {
   private readonly form: Form;
   private readonly representativeDetailsContent: FormContent = {
     fields: {
-      representativeType: {
-        id: 'representativeType',
+      repResponseTypeOfRep: {
+        id: 'repResponseTypeOfRep',
         type: 'option',
         label: (l: AnyRecord): string => l.typeOfRepresentative,
         values: [
@@ -35,14 +35,14 @@ export default class RepDetailsController {
         ],
         validator: isOptionSelected,
       },
-      representativeOrgName: {
-        id: 'representativeOrgName',
+      repResponseOrgName: {
+        id: 'repResponseOrgName',
         type: 'text',
         label: (l: AnyRecord): string => l.representativeOrgName,
         attributes: { maxLength: 100 },
       },
-      representativeName: {
-        id: 'representativeName',
+      repResponseName: {
+        id: 'repResponseName',
         type: 'text',
         label: (l: AnyRecord): string => l.representativeName,
         attributes: { maxLength: 100 },
@@ -57,7 +57,7 @@ export default class RepDetailsController {
     this.form = new Form(<FormFields>this.representativeDetailsContent.fields);
   }
 
-  public post = async (req: AppRequest, res: Response): Promise<void> => {
+  public post = (req: AppRequest, res: Response): void => {
     const formData: Partial<CaseWithId> = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
     setUserCase(req, formData, []);
 

@@ -212,6 +212,10 @@ export interface RespondentET3Model extends ET3VettingCommonTypes {
   representativeRemoved?: YesOrNo;
 
   respondentExternalFlags?: CaseFlags;
+  // ET3 Rep Fields
+  repResponseTypeOfRep?: string;
+  repResponseOrgName?: string;
+  repResponseName?: string;
 }
 
 export interface RespondentApiModel {

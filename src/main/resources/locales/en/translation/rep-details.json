@@ -1,6 +1,6 @@
 {
   "title": "Representative's details",
-  "p1": "All correspondence about the case will be sent to the representative and not the claimant.",
+  "p1": "All correspondence about the case will be sent to the representative and not the respondent.",
   "typeOfRepresentative": "Type of representative",
   "pleaseSelect": "Please select",
   "employmentAdvisor": "Employment advisor",
@@ -15,10 +15,10 @@
   "representativeOrgName": "Name of the representative's organisation (optional)",
   "representativeName": "Representative's name",
   "errors": {
-    "representativeType": {
+    "repResponseTypeOfRep": {
       "required": "Select a type of representative"
     },
-    "representativeName": {
+    "repResponseName": {
       "required": "Enter the representative's name"
     }
   }
