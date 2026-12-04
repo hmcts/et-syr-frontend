@@ -76,6 +76,7 @@ import PrepareAndSubmitHearingDocumentsController from '../../controllers/Prepar
 import ReasonableAdjustmentsController from '../../controllers/ReasonableAdjustmentsController';
 import RemoveFileController from '../../controllers/RemoveFileController';
 import RepCaseOverviewController from '../../controllers/RepCaseOverviewController';
+import RepDetailsController from '../../controllers/RepDetailsController';
 import RepResponseLandingController from '../../controllers/RepResponseLandingController';
 import RepResponseTaskListController from '../../controllers/RepResponseTaskListController';
 import RespondToApplicationCYAController from '../../controllers/RespondToApplicationCYAController';
@@ -408,6 +409,8 @@ export class Routes {
     app.get(PageUrls.REP_CASE_OVERVIEW, new RepCaseOverviewController().get);
     app.get(PageUrls.REP_RESPONSE_LANDING, new RepResponseLandingController().get);
     app.get(PageUrls.REP_RESPONSE_TASK_LIST, new RepResponseTaskListController().get);
+    app.get(PageUrls.REP_DETAILS, new RepDetailsController().get);
+    app.post(PageUrls.REP_DETAILS, new RepDetailsController().post);
     app.get(
       Urls.INFO,
       infoRequestHandler({
