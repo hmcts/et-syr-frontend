@@ -117,6 +117,8 @@ export const TranslationKeys = {
   REP_CASE_OVERVIEW: 'rep-case-overview',
   REP_RESPONSE_LANDING: 'rep-response-landing',
   REP_RESPONSE_TASK_LIST: 'rep-response-task-list',
+  REP_DETAILS: 'rep-details',
+  REP_CONTACT_ADDRESS: 'rep-contact-address',
 } as const;
 
 export const FEATURE_FLAGS = {
@@ -247,6 +249,8 @@ export const PageUrls = {
   RESPONDENT_CONTACT_DETAILS: '/respondent-contact-details',
   REP_RESPONSE_LANDING: '/rep-response-landing',
   REP_RESPONSE_TASK_LIST: '/rep-response-task-list',
+  REP_DETAILS: '/rep-details',
+  REP_CONTACT_ADDRESS: '/rep-contact-address',
 } as const;
 
 export const InterceptPaths = {

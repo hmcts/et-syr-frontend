@@ -15,6 +15,7 @@ import { getLanguageParam } from '../RouterHelpers';
 const getRepResponseLinksUrlMap = (languageParam: string): Map<string, string> => {
   // TODO: Add other tasks link when they are implemented
   return new Map<string, string>([
+    [RepResponseTaskKey.YourContactDetails, PageUrls.REP_DETAILS + baseUrls[languageParam]],
     [
       RepResponseTaskKey.ConciliationAndEmployeeDetails,
       PageUrls.ACAS_EARLY_CONCILIATION_CERTIFICATE + baseUrls[languageParam],

@@ -212,6 +212,10 @@ export interface RespondentET3Model extends ET3VettingCommonTypes {
   representativeRemoved?: YesOrNo;
 
   respondentExternalFlags?: CaseFlags;
+  // ET3 Rep Fields
+  repResponseTypeOfRep?: string;
+  repResponseOrgName?: string;
+  repResponseName?: string;
 }
 
 export interface RespondentApiModel {
@@ -608,4 +612,16 @@ export const enum RespondentRepresented {
   MYSELF = 'myself',
   SOMEONE_ELSE = 'someone else',
   LEGAL_REP = 'legal representative',
+}
+
+export const enum RepResponseTypeOfRep {
+  EMPLOYMENT_ADVISOR = 'Employment Advisor',
+  CITIZENS_ADVICE_BUREAU = 'Citizens Advice Bureau',
+  FREE_REPRESENTATION_UNIT = 'Free Representation Unit',
+  LAW_CENTRE = 'Law Centre',
+  TRADE_UNION = 'Trade Union',
+  SOLICITOR = 'Solicitor',
+  PRIVATE_INDIVIDUAL = 'Private Individual',
+  TRADE_ASSOCIATION = 'Trade Association',
+  OTHER = 'Other',
 }
