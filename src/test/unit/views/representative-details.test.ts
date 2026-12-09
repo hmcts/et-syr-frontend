@@ -3,7 +3,7 @@ import request from 'supertest';
 
 import { mockApp } from '../mocks/mockApp';
 
-const PAGE_URL = '/rep-details';
+const PAGE_URL = '/representative-details';
 const titleClass = 'govuk-heading-l';
 const pClass = 'govuk-body';
 const buttonClass = 'govuk-button';
