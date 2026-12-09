@@ -118,7 +118,10 @@ export const TranslationKeys = {
   REP_RESPONSE_LANDING: 'representative-response-landing',
   REP_RESPONSE_TASK_LIST: 'representative-response-task-list',
   REP_DETAILS: 'representative-details',
-  REP_CONTACT_ADDRESS: 'representative-contact-address',
+  REP_ADDRESS_POSTCODE_ENTER: 'representative-contact-address-postcode',
+  REP_ADDRESS_SELECT: 'representative-contact-address-select',
+  REP_ADDRESS_DETAILS: 'representative-contact-address-details',
+  REP_PHONE_NUMBER: 'representative-contact-phone-number',
 } as const;
 
 export const FEATURE_FLAGS = {
