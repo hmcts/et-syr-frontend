@@ -45,7 +45,7 @@ describe('Representative Details Controller', () => {
 
       controller.post(req, res);
 
-      expect(res.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_POSTCODE_ENTER);
+      expect(res.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_ENTER_POSTCODE);
       expect(req.session.errors).toHaveLength(0);
     });
 
@@ -150,7 +150,7 @@ describe('Representative Details Controller', () => {
 
       controller.post(req, res);
 
-      expect(res.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_POSTCODE_ENTER);
+      expect(res.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_ENTER_POSTCODE);
       expect(req.session.errors).toHaveLength(0);
     });
   });

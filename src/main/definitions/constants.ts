@@ -118,10 +118,10 @@ export const TranslationKeys = {
   REP_RESPONSE_LANDING: 'representative-response-landing',
   REP_RESPONSE_TASK_LIST: 'representative-response-task-list',
   REP_DETAILS: 'representative-details',
-  REP_ADDRESS_POSTCODE_ENTER: 'representative-contact-address-postcode',
-  REP_ADDRESS_SELECT: 'representative-contact-address-select',
-  REP_ADDRESS_DETAILS: 'representative-contact-address-details',
-  REP_PHONE_NUMBER: 'representative-contact-phone-number',
+  REP_ADDRESS_ENTER_POSTCODE: 'representative-address-enter-postcode',
+  REP_ADDRESS_SELECT: 'representative-address-select',
+  REP_ADDRESS_DETAILS: 'representative-address-details',
+  REP_PHONE_NUMBER: 'representative-phone-number',
 } as const;
 
 export const FEATURE_FLAGS = {
@@ -253,10 +253,10 @@ export const PageUrls = {
   REP_RESPONSE_LANDING: '/representative-response-landing',
   REP_RESPONSE_TASK_LIST: '/representative-response-task-list',
   REP_DETAILS: '/representative-details',
-  REP_ADDRESS_POSTCODE_ENTER: '/representative-contact-address-postcode',
-  REP_ADDRESS_SELECT: '/representative-contact-address-select',
-  REP_ADDRESS_DETAILS: '/representative-contact-address-details',
-  REP_PHONE_NUMBER: '/representative-contact-phone-number',
+  REP_ADDRESS_ENTER_POSTCODE: '/representative-address-enter-postcode',
+  REP_ADDRESS_SELECT: '/representative-address-select',
+  REP_ADDRESS_DETAILS: '/representative-address-details',
+  REP_PHONE_NUMBER: '/representative-phone-number',
 } as const;
 
 export const InterceptPaths = {
