@@ -1,0 +1,19 @@
+{
+  "title": "[W]Representative’s contact address",
+  "p1": "[W]We’ll send any correspondence to this address.",
+  "liveOutsideUK": "Rwy’n byw y tu allan i’r DU",
+  "errors": {
+    "repAddressPostCode": {
+      "required": "Nodwch god post yn y DU",
+      "invalid": "Rhowch god post yn y DU, fel AA1 1AA"
+    },
+    "hiddenErrorField": {
+      "sessionUserCase": "Achos y defnyddiwr heb ei ganfod yn y sesiwn",
+      "sessionUser": "Defnyddiwr heb ei ganfod yn y sesiwn",
+      "sessionRespondent": "Methu dod o hyd i’r cyfryw atebydd yn y sesiwn",
+      "userId": "Defnyddiwr annilys yn y sesiwn. Nid oes gan y defnyddiwr ID",
+      "respondentNotFound": "Methu dod o hyd i atebydd",
+      "api": "Mae gwall wedi digwydd yn y system, rhowch gynnig arall arni hwyrach ymlaen."
+    }
+  }
+}
