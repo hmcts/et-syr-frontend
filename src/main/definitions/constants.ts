@@ -106,6 +106,7 @@ export const TranslationKeys = {
   // NoC
   APPOINT_LEGAL_REPRESENTATIVE: 'appoint-legal-representative',
   MAKING_RESPONSE_AS_LEGAL_REPRESENTATIVE: 'making-response-as-legal-representative',
+  SUBMITTING_RESPONSE_AS_LEGAL_REPRESENTATIVE: 'submitting-response-as-legal-representative',
   // others
   RETURN_TO_EXISTING_RESPONSE: 'return-to-existing-response',
   CHANGE_LEGAL_REPRESENTATIVE: 'change-legal-representative',
@@ -235,6 +236,7 @@ export const PageUrls = {
   // NoC
   APPOINT_LEGAL_REPRESENTATIVE: '/appoint-legal-representative',
   MAKING_RESPONSE_AS_LEGAL_REPRESENTATIVE: '/making-response-as-legal-representative',
+  SUBMITTING_RESPONSE_AS_LEGAL_REPRESENTATIVE: '/submitting-response-as-legal-representative',
   // others
   RETURN_TO_EXISTING_RESPONSE: '/return-to-existing-response',
   CHANGE_LEGAL_REPRESENTATIVE: '/change-legal-representative',
@@ -738,3 +740,25 @@ export const LEGAL_REPRESENTATIVE_CHANGE_OPTIONS = {
 export const enum Et3ResponseStatus {
   ET3_RESPONSE_STATUS_ACCEPTED = 'Accepted',
 }
+
+export const SERVICES_MANAGE_CASE_URL = 'services.manageCase.url';
+export const SERVICES_MANAGE_ORG_URL = 'services.manageOrg.url';
+export const REGISTER_ORG_NEW_PATH = '/register-org-new/register';
+
+export const RespondentRepresented = {
+  MYSELF: 'myself',
+  SOMEONE_ELSE: 'someone else',
+  LEGAL_REP: 'legal representative',
+} as const;
+
+export const RepResponseTypeOfRep = {
+  EMPLOYMENT_ADVISOR: 'Employment Advisor',
+  CITIZENS_ADVICE_BUREAU: 'Citizens Advice Bureau',
+  FREE_REPRESENTATION_UNIT: 'Free Representation Unit',
+  LAW_CENTRE: 'Law Centre',
+  TRADE_UNION: 'Trade Union',
+  SOLICITOR: 'Solicitor',
+  PRIVATE_INDIVIDUAL: 'Private Individual',
+  TRADE_ASSOCIATION: 'Trade Association',
+  OTHER: 'Other',
+} as const;
