@@ -115,11 +115,15 @@ export const TranslationKeys = {
   YOUR_SUPPORT_SUBMITTED_CONFIRMATION: 'your-support-submitted-confirmation',
   TRANSFERRED_CASE: 'transferred-case',
   // non-MyHMCTS Respondent rep
-  REP_CASE_OVERVIEW: 'rep-case-overview',
-  REP_RESPONSE_LANDING: 'rep-response-landing',
-  REP_RESPONSE_TASK_LIST: 'rep-response-task-list',
-  REP_DETAILS: 'rep-details',
-  REP_CONTACT_ADDRESS: 'rep-contact-address',
+  REP_CASE_OVERVIEW: 'representative-case-overview',
+  REP_RESPONSE_LANDING: 'representative-response-landing',
+  REP_RESPONSE_TASK_LIST: 'representative-response-task-list',
+  REP_DETAILS: 'representative-details',
+  REP_ADDRESS_ENTER_POSTCODE: 'representative-address-enter-postcode',
+  REP_ADDRESS_OUTSIDE_UK: 'representative-address-outside-uk',
+  REP_ADDRESS_SELECT: 'representative-address-select',
+  REP_ADDRESS_DETAILS: 'representative-address-details',
+  REP_PHONE_NUMBER: 'representative-phone-number',
 } as const;
 
 export const FEATURE_FLAGS = {
@@ -247,12 +251,16 @@ export const PageUrls = {
   YOUR_SUPPORT_SUBMITTED_CONFIRMATION: '/your-support-submitted-confirmation',
   TRANSFERRED_CASE: '/transferred-case',
   // non-MyHMCTS Respondent rep
-  REP_CASE_OVERVIEW: '/rep-case-overview',
+  REP_CASE_OVERVIEW: '/representative-case-overview',
   RESPONDENT_CONTACT_DETAILS: '/respondent-contact-details',
-  REP_RESPONSE_LANDING: '/rep-response-landing',
-  REP_RESPONSE_TASK_LIST: '/rep-response-task-list',
-  REP_DETAILS: '/rep-details',
-  REP_CONTACT_ADDRESS: '/rep-contact-address',
+  REP_RESPONSE_LANDING: '/representative-response-landing',
+  REP_RESPONSE_TASK_LIST: '/representative-response-task-list',
+  REP_DETAILS: '/representative-details',
+  REP_ADDRESS_ENTER_POSTCODE: '/representative-address-enter-postcode',
+  REP_ADDRESS_OUTSIDE_UK: '/representative-address-outside-uk',
+  REP_ADDRESS_SELECT: '/representative-address-select',
+  REP_ADDRESS_DETAILS: '/representative-address-details',
+  REP_PHONE_NUMBER: '/representative-phone-number',
 } as const;
 
 export const InterceptPaths = {
