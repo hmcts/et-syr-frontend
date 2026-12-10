@@ -9,6 +9,7 @@ export const TranslationKeys = {
   HOME: 'home',
   HOLDING_PAGE: 'holding-page',
   CHECKLIST: 'checklist',
+  LIP_OR_REPRESENTATIVE: 'lip-or-representative',
   COOKIE_PREFERENCES: 'cookie-preferences',
   CASE_DETAILS_WITH_CASE_ID_PARAMETER: 'case-details',
   CASE_DETAILS_STATUS: 'case-details-status',
@@ -105,6 +106,7 @@ export const TranslationKeys = {
   // NoC
   APPOINT_LEGAL_REPRESENTATIVE: 'appoint-legal-representative',
   MAKING_RESPONSE_AS_LEGAL_REPRESENTATIVE: 'making-response-as-legal-representative',
+  SUBMITTING_RESPONSE_AS_LEGAL_REPRESENTATIVE: 'submitting-response-as-legal-representative',
   // others
   RETURN_TO_EXISTING_RESPONSE: 'return-to-existing-response',
   CHANGE_LEGAL_REPRESENTATIVE: 'change-legal-representative',
@@ -112,6 +114,12 @@ export const TranslationKeys = {
   YOUR_SUPPORT_CONFIRMATION: 'your-support-confirmation',
   YOUR_SUPPORT_SUBMITTED_CONFIRMATION: 'your-support-submitted-confirmation',
   TRANSFERRED_CASE: 'transferred-case',
+  // non-MyHMCTS Respondent rep
+  REP_CASE_OVERVIEW: 'rep-case-overview',
+  REP_RESPONSE_LANDING: 'rep-response-landing',
+  REP_RESPONSE_TASK_LIST: 'rep-response-task-list',
+  REP_DETAILS: 'rep-details',
+  REP_CONTACT_ADDRESS: 'rep-contact-address',
 } as const;
 
 export const FEATURE_FLAGS = {
@@ -124,6 +132,7 @@ export const PageUrls = {
   NOT_FOUND: '/not-found',
   HOLDING_PAGE: '/holding-page',
   CHECKLIST: '/checklist',
+  LIP_OR_REPRESENTATIVE: '/lip-or-representative',
   CASE_NUMBER_CHECK: '/case-number-check',
   REMOVE_FILE: '/remove-file/:fileId/:contestClaimDetails',
   SELF_ASSIGNMENT_FORM: '/self-assignment-form',
@@ -227,6 +236,7 @@ export const PageUrls = {
   // NoC
   APPOINT_LEGAL_REPRESENTATIVE: '/appoint-legal-representative',
   MAKING_RESPONSE_AS_LEGAL_REPRESENTATIVE: '/making-response-as-legal-representative',
+  SUBMITTING_RESPONSE_AS_LEGAL_REPRESENTATIVE: '/submitting-response-as-legal-representative',
   // others
   RETURN_TO_EXISTING_RESPONSE: '/return-to-existing-response',
   CHANGE_LEGAL_REPRESENTATIVE: '/change-legal-representative',
@@ -236,6 +246,13 @@ export const PageUrls = {
   YOUR_SUPPORT_CONFIRMATION: '/your-support-confirmation',
   YOUR_SUPPORT_SUBMITTED_CONFIRMATION: '/your-support-submitted-confirmation',
   TRANSFERRED_CASE: '/transferred-case',
+  // non-MyHMCTS Respondent rep
+  REP_CASE_OVERVIEW: '/rep-case-overview',
+  RESPONDENT_CONTACT_DETAILS: '/respondent-contact-details',
+  REP_RESPONSE_LANDING: '/rep-response-landing',
+  REP_RESPONSE_TASK_LIST: '/rep-response-task-list',
+  REP_DETAILS: '/rep-details',
+  REP_CONTACT_ADDRESS: '/rep-contact-address',
 } as const;
 
 export const InterceptPaths = {
@@ -723,3 +740,25 @@ export const LEGAL_REPRESENTATIVE_CHANGE_OPTIONS = {
 export const enum Et3ResponseStatus {
   ET3_RESPONSE_STATUS_ACCEPTED = 'Accepted',
 }
+
+export const SERVICES_MANAGE_CASE_URL = 'services.manageCase.url';
+export const SERVICES_MANAGE_ORG_URL = 'services.manageOrg.url';
+export const REGISTER_ORG_NEW_PATH = '/register-org-new/register';
+
+export const RespondentRepresented = {
+  MYSELF: 'myself',
+  SOMEONE_ELSE: 'someone else',
+  LEGAL_REP: 'legal representative',
+} as const;
+
+export const RepResponseTypeOfRep = {
+  EMPLOYMENT_ADVISOR: 'Employment Advisor',
+  CITIZENS_ADVICE_BUREAU: 'Citizens Advice Bureau',
+  FREE_REPRESENTATION_UNIT: 'Free Representation Unit',
+  LAW_CENTRE: 'Law Centre',
+  TRADE_UNION: 'Trade Union',
+  SOLICITOR: 'Solicitor',
+  PRIVATE_INDIVIDUAL: 'Private Individual',
+  TRADE_ASSOCIATION: 'Trade Association',
+  OTHER: 'Other',
+} as const;
