@@ -2,8 +2,7 @@ import { Response } from 'express';
 
 import LipOrRepController from '../../../main/controllers/LipOrRepController';
 import { AppRequest } from '../../../main/definitions/appRequest';
-import { RespondentRepresented } from '../../../main/definitions/case';
-import { PageUrls, TranslationKeys } from '../../../main/definitions/constants';
+import { PageUrls, RespondentRepresented, TranslationKeys } from '../../../main/definitions/constants';
 import { mockRequest } from '../mocks/mockRequest';
 import { mockResponse } from '../mocks/mockResponse';
 

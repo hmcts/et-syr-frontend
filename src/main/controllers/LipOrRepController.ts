@@ -2,8 +2,7 @@ import { Response } from 'express';
 
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
-import { RespondentRepresented } from '../definitions/case';
-import { PageUrls, TranslationKeys, ValidationErrors } from '../definitions/constants';
+import { PageUrls, RespondentRepresented, TranslationKeys, ValidationErrors } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { setUserCaseIfUndefined } from '../helpers/CaseHelpers';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';

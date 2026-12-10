@@ -117,6 +117,7 @@ import SelfAssignmentCheckController from '../../controllers/SelfAssignmentCheck
 import SelfAssignmentFormController from '../../controllers/SelfAssignmentFormController';
 import SessionTimeoutController from '../../controllers/SessionTimeoutController';
 import SubmitBundlesHearingDocsCYAController from '../../controllers/SubmitBundlesHearingDocsCYAController';
+import SubmittingResponseAsLegalRepController from '../../controllers/SubmittingResponseAsLegalRepController';
 import TransferredCaseController from '../../controllers/TransferredCaseController';
 import TypeOfOrganisationController from '../../controllers/TypeOfOrganisationController';
 import YourRequestAndApplicationsController from '../../controllers/YourRequestAndApplicationsController';
@@ -404,6 +405,7 @@ export class Routes {
     app.get(PageUrls.REMOVE_FILE, new RemoveFileController().get);
     app.get(PageUrls.APPOINT_LEGAL_REPRESENTATIVE, new AppointLegalRepController().get);
     app.get(PageUrls.MAKING_RESPONSE_AS_LEGAL_REPRESENTATIVE, new MakingResponseAsLegalRepController().get);
+    app.get(PageUrls.SUBMITTING_RESPONSE_AS_LEGAL_REPRESENTATIVE, new SubmittingResponseAsLegalRepController().get);
     app.get(PageUrls.CHANGE_LEGAL_REPRESENTATIVE, new ChangeLegalRepresentativeController().get);
     app.post(PageUrls.CHANGE_LEGAL_REPRESENTATIVE, new ChangeLegalRepresentativeController().post);
     app.get(PageUrls.REP_CASE_OVERVIEW, new RepCaseOverviewController().get);
