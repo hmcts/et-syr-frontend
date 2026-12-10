@@ -83,7 +83,7 @@ const getRedirectUrl = (req: AppRequest): string => {
   }
 
   if (respondentLipOrRep === RespondentRepresented.LEGAL_REP) {
-    return PageUrls.MAKING_RESPONSE_AS_LEGAL_REPRESENTATIVE + getLanguageParam(req.url);
+    return PageUrls.SUBMITTING_RESPONSE_AS_LEGAL_REPRESENTATIVE + getLanguageParam(req.url);
   }
 
   return undefined;

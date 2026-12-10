@@ -33,7 +33,7 @@ describe('LipOrRepController', () => {
     it('redirects to MANAGE_CASE_URL when RespondentRepresented LEGAL_REP', () => {
       req.body = { respondentLipOrRep: RespondentRepresented.LEGAL_REP };
       controller.post(req, res);
-      expect(res.redirect).toHaveBeenCalledWith(PageUrls.MAKING_RESPONSE_AS_LEGAL_REPRESENTATIVE + '?lng=en');
+      expect(res.redirect).toHaveBeenCalledWith(PageUrls.SUBMITTING_RESPONSE_AS_LEGAL_REPRESENTATIVE + '?lng=en');
     });
 
     it('redirects to LIP_OR_REPRESENTATIVE when empty', () => {
