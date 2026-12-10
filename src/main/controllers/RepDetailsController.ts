@@ -2,8 +2,8 @@ import { Response } from 'express';
 
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
-import { CaseWithId, RepResponseTypeOfRep } from '../definitions/case';
-import { PageUrls, TranslationKeys } from '../definitions/constants';
+import { CaseWithId } from '../definitions/case';
+import { PageUrls, RepResponseTypeOfRep, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { AnyRecord } from '../definitions/util-types';
