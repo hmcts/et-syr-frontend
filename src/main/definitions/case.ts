@@ -614,21 +614,3 @@ export const enum ReturnToExistingOption {
   HAVE_RETURN_NUMBER = 'have a save and return number',
   NO_ACCOUNT = 'have a response but no Employment Tribunal account',
 }
-
-export const enum RespondentRepresented {
-  MYSELF = 'myself',
-  SOMEONE_ELSE = 'someone else',
-  LEGAL_REP = 'legal representative',
-}
-
-export const enum RepResponseTypeOfRep {
-  EMPLOYMENT_ADVISOR = 'Employment Advisor',
-  CITIZENS_ADVICE_BUREAU = 'Citizens Advice Bureau',
-  FREE_REPRESENTATION_UNIT = 'Free Representation Unit',
-  LAW_CENTRE = 'Law Centre',
-  TRADE_UNION = 'Trade Union',
-  SOLICITOR = 'Solicitor',
-  PRIVATE_INDIVIDUAL = 'Private Individual',
-  TRADE_ASSOCIATION = 'Trade Association',
-  OTHER = 'Other',
-}

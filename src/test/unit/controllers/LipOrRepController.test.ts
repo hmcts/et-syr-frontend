@@ -2,8 +2,7 @@ import { Response } from 'express';
 
 import LipOrRepController from '../../../main/controllers/LipOrRepController';
 import { AppRequest } from '../../../main/definitions/appRequest';
-import { RespondentRepresented } from '../../../main/definitions/case';
-import { PageUrls, TranslationKeys } from '../../../main/definitions/constants';
+import { PageUrls, RespondentRepresented, TranslationKeys } from '../../../main/definitions/constants';
 import { mockRequest } from '../mocks/mockRequest';
 import { mockResponse } from '../mocks/mockResponse';
 
@@ -34,7 +33,7 @@ describe('LipOrRepController', () => {
     it('redirects to MANAGE_CASE_URL when RespondentRepresented LEGAL_REP', () => {
       req.body = { respondentLipOrRep: RespondentRepresented.LEGAL_REP };
       controller.post(req, res);
-      expect(res.redirect).toHaveBeenCalledWith(PageUrls.MAKING_RESPONSE_AS_LEGAL_REPRESENTATIVE + '?lng=en');
+      expect(res.redirect).toHaveBeenCalledWith(PageUrls.SUBMITTING_RESPONSE_AS_LEGAL_REPRESENTATIVE + '?lng=en');
     });
 
     it('redirects to LIP_OR_REPRESENTATIVE when empty', () => {
