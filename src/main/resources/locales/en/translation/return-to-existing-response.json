@@ -10,7 +10,7 @@
     "heading": "Return to a submitted response",
     "intro": "You can return to a submitted response by:",
     "bullet1": "using the account details you used when you submitted the response",
-    "bullet2": "creating an account. You can only access responses where the case number starts with 6 or 8."
+    "bullet2": "creating an account"
   },
   "mainQuestion": {
     "question": "What type of response do you want to return to?",
@@ -26,7 +26,7 @@
     "question": "How do you want to access the response?",
     "option1": "I have an Employment Tribunal account",
     "option2": "I have a response but no Employment Tribunal account",
-    "supportingText": "You will be able to create an account and access the response if the case number starts with a 6 or 8."
+    "supportingText": "You will be able to create an account and access the response."
   },
   "errors": {
     "returnToExisting": {
