@@ -9,8 +9,7 @@
   "returnToSubmitted": {
     "heading": "Return to a submitted response",
     "intro": "You can return to a submitted response by:",
-    "bullet1": "using the account details you used when you submitted the response",
-    "bullet2": "creating an account"
+    "bullet1": "using the account details you used when you submitted the response"
   },
   "mainQuestion": {
     "question": "What type of response do you want to return to?",

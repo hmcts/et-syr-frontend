@@ -9,8 +9,7 @@
   "returnToSubmitted": {
     "heading": "Dychwelyd i ymateb a gyflwynwyd",
     "intro": "Gallwch ddychwelyd i ymateb a gyflwynwyd drwy:",
-    "bullet1": "ddefnyddio manylion y cyfrif a ddefnyddiwyd gennych pan wnaethoch gyflwyno'r ymateb",
-    "bullet2": "creu cyfrif"
+    "bullet1": "ddefnyddio manylion y cyfrif a ddefnyddiwyd gennych pan wnaethoch gyflwyno'r ymateb"
   },
   "mainQuestion": {
     "question": "Pa fath o ymateb ydych chi eisiau dychwelyd ato?",
