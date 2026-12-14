@@ -216,6 +216,13 @@ export interface RespondentET3Model extends ET3VettingCommonTypes {
   repResponseTypeOfRep?: string;
   repResponseOrgName?: string;
   repResponseName?: string;
+  repAddressLine1?: string;
+  repAddressLine2?: string;
+  repAddressLine3?: string;
+  repAddressPostTown?: string;
+  repAddressCounty?: string;
+  repAddressPostCode?: string;
+  repAddressCountry?: string;
 }
 
 export interface RespondentApiModel {

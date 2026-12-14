@@ -4,16 +4,11 @@ import { mockRequest } from '../mocks/mockRequest';
 import { mockResponse } from '../mocks/mockResponse';
 
 describe('Representative Details Controller', () => {
-  const t = {
-    'rep-details': {},
-    common: {},
-  };
-
   describe('get()', () => {
     it('should render the Representative Details page', () => {
       const controller = new RepDetailsController();
       const response = mockResponse();
-      const request = mockRequest({ t });
+      const request = mockRequest({});
 
       controller.get(request, response);
 
@@ -24,7 +19,6 @@ describe('Representative Details Controller', () => {
       const controller = new RepDetailsController();
       const response = mockResponse();
       const request = mockRequest({
-        t,
         userCase: {
           repResponseTypeOfRep: 'Solicitor',
           repResponseOrgName: 'Smith & Co',
@@ -51,7 +45,7 @@ describe('Representative Details Controller', () => {
 
       controller.post(req, res);
 
-      expect(res.redirect).toHaveBeenCalledWith(PageUrls.REP_CONTACT_ADDRESS);
+      expect(res.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_ENTER_POSTCODE);
       expect(req.session.errors).toHaveLength(0);
     });
 
@@ -156,7 +150,7 @@ describe('Representative Details Controller', () => {
 
       controller.post(req, res);
 
-      expect(res.redirect).toHaveBeenCalledWith(PageUrls.REP_CONTACT_ADDRESS);
+      expect(res.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_ENTER_POSTCODE);
       expect(req.session.errors).toHaveLength(0);
     });
   });
