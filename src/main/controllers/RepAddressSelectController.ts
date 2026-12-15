@@ -42,7 +42,7 @@ export default class RepAddressSelectController {
     this.form = new Form(<FormFields>this.respondentSelectPostCodeContent.fields);
   }
 
-  public post = async (req: AppRequest, res: Response): Promise<void> => {
+  public post = (req: AppRequest, res: Response): void => {
     const formData = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
 
     req.session.errors = this.form.getValidatorErrors(formData);
