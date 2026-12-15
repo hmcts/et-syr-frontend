@@ -1,4 +1,4 @@
-import RepAddressPostcodeEnterController from '../../../main/controllers/RepAddressPostcodeEnterController';
+import RepAddressPostcodeController from '../../../main/controllers/RepAddressPostcodeController';
 import { PageUrls, TranslationKeys } from '../../../main/definitions/constants';
 import { saveAndContinueButton, saveForLaterButton } from '../../../main/definitions/radios';
 import { isValidUKPostcode } from '../../../main/validators/address_validator';
@@ -9,13 +9,13 @@ jest.mock('../../../main/helpers/CaseHelpers');
 jest.mock('../../../main/validators/address_validator');
 
 describe('RepAddressPostcodeEnterController', () => {
-  let controller: RepAddressPostcodeEnterController;
+  let controller: RepAddressPostcodeController;
   let response: ReturnType<typeof mockResponse>;
   let request: ReturnType<typeof mockRequest>;
   let translationMock: Record<string, string>;
 
   beforeEach(() => {
-    controller = new RepAddressPostcodeEnterController();
+    controller = new RepAddressPostcodeController();
     response = mockResponse();
     request = mockRequest({
       session: {
@@ -40,7 +40,7 @@ describe('RepAddressPostcodeEnterController', () => {
       await controller.get(request, response);
 
       expect(response.render).toHaveBeenCalledWith(
-        TranslationKeys.REP_ADDRESS_ENTER_POSTCODE,
+        TranslationKeys.REP_ADDRESS_POSTCODE,
         expect.objectContaining({
           form: expect.objectContaining({
             fields: expect.objectContaining({

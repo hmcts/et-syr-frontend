@@ -20,7 +20,7 @@ describe('Rep Address Postcode enter page', () => {
         },
       })
     )
-      .get(PageUrls.REP_ADDRESS_ENTER_POSTCODE)
+      .get(PageUrls.REP_ADDRESS_POSTCODE)
       .then(res => {
         htmlRes = new DOMParser().parseFromString(res.text, 'text/html');
       });

@@ -29,6 +29,8 @@ export default class RepAddressSelectController {
         id: 'repAddressTypes',
         type: 'option',
         label: (l: AnyRecord): string => l.selectAddress,
+        isPageHeading: true,
+        labelSize: 'l',
         validator: isOptionSelected,
       },
     },
@@ -94,11 +96,12 @@ export default class RepAddressSelectController {
     const content = getPageContent(req, this.respondentSelectPostCodeContent, [
       TranslationKeys.COMMON,
       TranslationKeys.RESPONDENT_SELECT_POST_CODE,
+      TranslationKeys.REP_ADDRESS_SELECT,
     ]);
     assignAddresses(req.session.userCase, this.form.getFormFields());
-    res.render(TranslationKeys.RESPONDENT_SELECT_POST_CODE, {
+    res.render(TranslationKeys.REP_ADDRESS_SELECT, {
       ...content,
-      redirectUrl: setUrlLanguage(req, PageUrls.REP_ADDRESS_SELECT),
+      cannotFindAddress: setUrlLanguage(req, PageUrls.REP_ADDRESS_DETAILS),
     });
   };
 }

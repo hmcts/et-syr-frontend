@@ -13,9 +13,9 @@ import { returnValidUrl } from '../helpers/RouterHelpers';
 import { getLogger } from '../logger';
 import { isValidUKPostcode } from '../validators/address_validator';
 
-const logger = getLogger('RepAddressPostcodeEnterController');
+const logger = getLogger('RepAddressPostcodeController');
 
-export default class RepAddressPostcodeEnterController {
+export default class RepAddressPostcodeController {
   private readonly form: Form;
   private readonly repPostcodeContent: FormContent = {
     fields: {
@@ -44,7 +44,7 @@ export default class RepAddressPostcodeEnterController {
     req.session.errors = this.form.getValidatorErrors(formData);
     if (req.session.errors.length > 0) {
       logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + 'CaseId: ' + req.session?.userCase?.id);
-      const redirectUrl = setUrlLanguage(req, PageUrls.REP_ADDRESS_ENTER_POSTCODE);
+      const redirectUrl = setUrlLanguage(req, PageUrls.REP_ADDRESS_POSTCODE);
       return res.redirect(returnValidUrl(redirectUrl));
     }
 
@@ -57,10 +57,10 @@ export default class RepAddressPostcodeEnterController {
     const content = getPageContent(req, this.repPostcodeContent, [
       TranslationKeys.COMMON,
       TranslationKeys.RESPONDENT_ENTER_POST_CODE,
-      TranslationKeys.REP_ADDRESS_ENTER_POSTCODE,
+      TranslationKeys.REP_ADDRESS_POSTCODE,
     ]);
     assignFormData(req.session.userCase, this.form.getFormFields());
-    res.render(TranslationKeys.REP_ADDRESS_ENTER_POSTCODE, {
+    res.render(TranslationKeys.REP_ADDRESS_POSTCODE, {
       ...content,
       liveOutsideUKLink: setUrlLanguage(req, PageUrls.REP_ADDRESS_OUTSIDE_UK),
     });
