@@ -10,6 +10,7 @@ import { AnyRecord } from '../definitions/util-types';
 import { setUserCase } from '../helpers/CaseHelpers';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
 import { setUrlLanguage } from '../helpers/LanguageHelper';
+import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
 import { returnValidUrl } from '../helpers/RouterHelpers';
 import { isFieldFilledIn, isOptionSelected } from '../validators/validator';
 
@@ -75,10 +76,7 @@ export default class RepDetailsController {
 
     // TODO: save data
 
-    const nextPage = req.body?.saveForLater
-      ? setUrlLanguage(req, PageUrls.RESPONSE_SAVED)
-      : setUrlLanguage(req, PageUrls.REP_ADDRESS_POSTCODE);
-    res.redirect(returnValidUrl(nextPage));
+    redirectToNextPageOrSave(req, res, PageUrls.REP_ADDRESS_POSTCODE);
   };
 
   public get = (req: AppRequest, res: Response): void => {
