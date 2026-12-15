@@ -1,3 +1,8 @@
+import { AddressType } from '../definitions/case';
+import { languages } from '../definitions/constants';
+import localesCy from '../resources/locales/cy/translation/common.json';
+import locales from '../resources/locales/en/translation/common.json';
+
 export const answersAddressFormatter = (
   line1?: string,
   line2?: string,
@@ -33,4 +38,29 @@ export const answersAddressFormatter = (
     addresstring = addresstring.slice(0, -2);
   }
   return addresstring;
+};
+
+/**
+ * Gets address dropdown options list from the response.
+ * @param reqUrl req.url used to determine the language
+ * @param response from getAddressesForPostcode > convertJsonArrayToTitleCase
+ * @returns Address dropdown options, including the default selection.
+ */
+export const getAddressTypesFromResponse = (reqUrl: string, response: Record<string, string>[]): AddressType[] => {
+  const isWelsh = reqUrl?.includes(languages.WELSH_URL_POSTFIX);
+  const selectDefaultSeveral = isWelsh ? localesCy.selectDefaultSeveral : locales.selectDefaultSeveral;
+  const selectDefaultNone = isWelsh ? localesCy.selectDefaultNone : locales.selectDefaultNone;
+  const addressTypes: AddressType[] = [
+    {
+      selected: true,
+      label: response.length > 0 ? selectDefaultSeveral : selectDefaultNone,
+    },
+  ];
+  response.forEach((address, index) => {
+    addressTypes.push({
+      value: index,
+      label: address.fullAddress,
+    });
+  });
+  return addressTypes;
 };

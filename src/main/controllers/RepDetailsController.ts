@@ -73,7 +73,11 @@ export default class RepDetailsController {
       return res.redirect(returnValidUrl(errorRedirectUrl));
     }
 
-    const nextPage = setUrlLanguage(req, PageUrls.REP_ADDRESS_ENTER_POSTCODE);
+    // TODO: save data
+
+    const nextPage = req.body?.saveForLater
+      ? setUrlLanguage(req, PageUrls.RESPONSE_SAVED)
+      : setUrlLanguage(req, PageUrls.REP_ADDRESS_ENTER_POSTCODE);
     res.redirect(returnValidUrl(nextPage));
   };
 
