@@ -2,12 +2,13 @@ import { Response } from 'express';
 
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
+import { CaseWithId } from '../definitions/case';
 import { PageUrls, RepResponseTypeOfRep, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { AnyRecord } from '../definitions/util-types';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
-import { checkFormAndSetUserCase, redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
+import { checkFormData, redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
 import { isFieldFilledIn, isOptionSelected } from '../validators/validator';
 
 export default class RepDetailsController {
@@ -61,8 +62,19 @@ export default class RepDetailsController {
   }
 
   public post = (req: AppRequest, res: Response): void => {
-    checkFormAndSetUserCase(req, res, this.form);
+    const formData = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
+
+    // set userCase
+    req.session.userCase.repResponseTypeOfRep = formData.repResponseTypeOfRep;
+    req.session.userCase.repResponseOrgName = formData.repResponseOrgName;
+    req.session.userCase.repResponseName = formData.repResponseName;
+
+    // validate form
+    checkFormData(req, res, this.form, formData);
+
     // TODO: save data
+
+    // redirect to next page
     redirectToNextPageOrSave(req, res, PageUrls.REP_ADDRESS_POSTCODE);
   };
 

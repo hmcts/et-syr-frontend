@@ -63,7 +63,7 @@ describe('RepAddressPostcodeEnterController', () => {
   });
 
   describe('POST method', () => {
-    it('should redirect to select post code page', async () => {
+    it('should redirect to select address page when isValidUKPostcode is false', async () => {
       (isValidUKPostcode as jest.Mock).mockReturnValue(false);
       request.body = {
         repAddressPostCode: 'SW1A 1AA',
@@ -71,8 +71,20 @@ describe('RepAddressPostcodeEnterController', () => {
 
       await controller.post(request, response);
 
-      // Ensure response is redirected to the right url
       expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_SELECT);
+      expect(request.session.userCase.repAddressPostCode).toBe('SW1A 1AA');
+    });
+
+    it('should redirect to postcode page when isValidUKPostcode is true', async () => {
+      (isValidUKPostcode as jest.Mock).mockReturnValue(true);
+      request.body = {
+        repAddressPostCode: 'SW1A 1AA',
+      };
+
+      await controller.post(request, response);
+
+      expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_POSTCODE);
+      expect(request.session.userCase.repAddressPostCode).toBe('SW1A 1AA');
     });
 
     it('should handle invalid postcode data by calling the validator', async () => {
@@ -82,8 +94,8 @@ describe('RepAddressPostcodeEnterController', () => {
 
       await controller.post(request, response);
 
-      // Ensure session has at least 1 error
       expect(request.session.errors).toHaveLength(1);
+      expect(request.session.userCase.repAddressPostCode).toBe('123456789009876543211234567890');
     });
   });
 });

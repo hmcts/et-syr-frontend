@@ -6,15 +6,21 @@ import { CaseWithId } from '../definitions/case';
 import { LoggerConstants, PageUrls } from '../definitions/constants';
 import { getLogger } from '../logger';
 
-import { setUserCase } from './CaseHelpers';
 import { setUrlLanguage } from './LanguageHelper';
 import { returnNextPage, returnValidUrl } from './RouterHelpers';
 
 const logger = getLogger('RepResponseHelpers');
 
-export const checkFormAndSetUserCase = (req: AppRequest, res: Response, form: Form, fieldsToReset?: string[]): void => {
+export const checkFormAndSetUserCase = (req: AppRequest, res: Response, form: Form): void => {
   const formData = form.getParsedBody<CaseWithId>(req.body, form.getFormFields());
-  setUserCase(req, formData, fieldsToReset);
+  req.session.errors = form.getValidatorErrors(formData);
+  if (req.session.errors.length > 0) {
+    logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + form);
+    return res.redirect(returnValidUrl(req.url));
+  }
+};
+
+export const checkFormData = (req: AppRequest, res: Response, form: Form, formData: Partial<CaseWithId>): void => {
   req.session.errors = form.getValidatorErrors(formData);
   if (req.session.errors.length > 0) {
     logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + form);
