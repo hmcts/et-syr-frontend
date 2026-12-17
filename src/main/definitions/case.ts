@@ -212,6 +212,17 @@ export interface RespondentET3Model extends ET3VettingCommonTypes {
   representativeRemoved?: YesOrNo;
 
   respondentExternalFlags?: CaseFlags;
+  // ET3 Rep Fields
+  repResponseTypeOfRep?: string;
+  repResponseOrgName?: string;
+  repResponseName?: string;
+  repAddressLine1?: string;
+  repAddressLine2?: string;
+  repAddressLine3?: string;
+  repAddressPostTown?: string;
+  repAddressCounty?: string;
+  repAddressPostCode?: string;
+  repAddressCountry?: string;
 }
 
 export interface RespondentApiModel {
@@ -392,6 +403,7 @@ export interface Case {
   respondentResponse?: YesOrNo;
   preAcceptCase?: PreAcceptCase;
   respondentRepresented?: Representative;
+  respondentLipOrRep?: string;
 }
 
 export const enum StillWorking {
