@@ -17,11 +17,8 @@ describe('RepAddressPostcodeEnterController', () => {
   beforeEach(() => {
     controller = new RepAddressPostcodeController();
     response = mockResponse();
-    request = mockRequest({
-      session: {
-        userCase: {},
-      },
-    });
+    request = mockRequest({});
+    request.url = PageUrls.REP_ADDRESS_POSTCODE;
 
     translationMock = {
       enterPostcode: 'Enter postcode',
