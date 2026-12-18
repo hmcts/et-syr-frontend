@@ -1,59 +1,23 @@
 import { Response } from 'express';
 
 import { Form } from '../components/form';
+import { repAddressForm } from '../definitions/address';
 import { AppRequest } from '../definitions/appRequest';
 import { CaseWithId } from '../definitions/case';
 import { LoggerConstants, PageUrls, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
-import { AnyRecord } from '../definitions/util-types';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
 import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
 import { returnValidUrl } from '../helpers/RouterHelpers';
 import { getLogger } from '../logger';
-import { isContentCharsOrLessAndNotEmpty, isFieldFilledIn } from '../validators/validator';
 
 const logger = getLogger('RepAddressManualController');
 
 export default class RepAddressManualController {
   private readonly form: Form;
   private readonly repAddressManualContent: FormContent = {
-    fields: {
-      repAddressLine1: {
-        id: 'repAddressLine1',
-        type: 'text',
-        label: (l: AnyRecord): string => l.addressLine1,
-        classes: 'govuk-!-width-one-half',
-        attributes: { maxLength: 100 },
-        validator: isContentCharsOrLessAndNotEmpty(100),
-      },
-      repAddressLine2: {
-        id: 'repAddressLine2',
-        type: 'text',
-        label: (l: AnyRecord): string => l.addressLine2,
-        classes: 'govuk-!-width-one-half',
-      },
-      repAddressPostTown: {
-        id: 'repAddressPostTown',
-        type: 'text',
-        label: (l: AnyRecord): string => l.townOrCity,
-        classes: 'govuk-!-width-one-half',
-        validator: isFieldFilledIn,
-      },
-      repAddressCountry: {
-        id: 'repAddressCountry',
-        type: 'text',
-        label: (l: AnyRecord): string => l.country,
-        classes: 'govuk-!-width-one-half',
-        validator: isFieldFilledIn,
-      },
-      repAddressPostCode: {
-        id: 'repAddressPostCode',
-        type: 'text',
-        label: (l: AnyRecord): string => l.postcodeOrAreaCode,
-        classes: 'govuk-!-width-one-half',
-      },
-    },
+    fields: repAddressForm,
     submit: saveAndContinueButton,
     saveForLater: saveForLaterButton,
   } as never;
