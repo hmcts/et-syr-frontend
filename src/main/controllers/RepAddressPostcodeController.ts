@@ -9,13 +9,14 @@ import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios
 import { AnyRecord } from '../definitions/util-types';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
 import { setUrlLanguage } from '../helpers/LanguageHelper';
+import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
 import { returnValidUrl } from '../helpers/RouterHelpers';
 import { getLogger } from '../logger';
 import { isValidUKPostcode } from '../validators/address_validator';
 
-const logger = getLogger('RepAddressPostcodeEnterController');
+const logger = getLogger('RepAddressPostcodeController');
 
-export default class RepAddressPostcodeEnterController {
+export default class RepAddressPostcodeController {
   private readonly form: Form;
   private readonly repPostcodeContent: FormContent = {
     fields: {
@@ -41,28 +42,33 @@ export default class RepAddressPostcodeEnterController {
 
   public post = async (req: AppRequest, res: Response): Promise<void> => {
     const formData = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
+
+    // set userCase
+    req.session.userCase.repAddressPostCode = formData.repAddressPostCode;
+
+    // validate form
     req.session.errors = this.form.getValidatorErrors(formData);
     if (req.session.errors.length > 0) {
-      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + 'CaseId: ' + req.session?.userCase?.id);
-      const redirectUrl = setUrlLanguage(req, PageUrls.REP_ADDRESS_ENTER_POSTCODE);
-      return res.redirect(returnValidUrl(redirectUrl));
+      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
+      return res.redirect(returnValidUrl(req.url));
     }
 
-    const redirectUrl = setUrlLanguage(req, PageUrls.REP_ADDRESS_SELECT);
-    req.session.userCase.repAddressPostCode = formData.repAddressPostCode;
-    return res.redirect(returnValidUrl(redirectUrl));
+    // TODO: save data
+
+    // redirect to next page
+    redirectToNextPageOrSave(req, res, PageUrls.REP_ADDRESS_SELECT);
   };
 
   public get = (req: AppRequest, res: Response): void => {
     const content = getPageContent(req, this.repPostcodeContent, [
       TranslationKeys.COMMON,
       TranslationKeys.RESPONDENT_ENTER_POST_CODE,
-      TranslationKeys.REP_ADDRESS_ENTER_POSTCODE,
+      TranslationKeys.REP_ADDRESS_POSTCODE,
     ]);
     assignFormData(req.session.userCase, this.form.getFormFields());
-    res.render(TranslationKeys.REP_ADDRESS_ENTER_POSTCODE, {
+    res.render(TranslationKeys.REP_ADDRESS_POSTCODE, {
       ...content,
-      liveOutsideUKLink: setUrlLanguage(req, PageUrls.REP_ADDRESS_OUTSIDE_UK),
+      addressManualUrl: setUrlLanguage(req, PageUrls.REP_ADDRESS_MANUAL),
     });
   };
 }

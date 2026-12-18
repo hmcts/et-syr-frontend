@@ -3,15 +3,17 @@ import { Response } from 'express';
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
 import { CaseWithId } from '../definitions/case';
-import { PageUrls, RepResponseTypeOfRep, TranslationKeys } from '../definitions/constants';
+import { LoggerConstants, PageUrls, RepResponseTypeOfRep, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { AnyRecord } from '../definitions/util-types';
-import { setUserCase } from '../helpers/CaseHelpers';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
-import { setUrlLanguage } from '../helpers/LanguageHelper';
+import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
 import { returnValidUrl } from '../helpers/RouterHelpers';
+import { getLogger } from '../logger';
 import { isFieldFilledIn, isOptionSelected } from '../validators/validator';
+
+const logger = getLogger('RepDetailsController');
 
 export default class RepDetailsController {
   private readonly form: Form;
@@ -64,17 +66,24 @@ export default class RepDetailsController {
   }
 
   public post = (req: AppRequest, res: Response): void => {
-    const formData: Partial<CaseWithId> = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
-    setUserCase(req, formData, []);
+    const formData = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
 
+    // set userCase
+    req.session.userCase.repResponseTypeOfRep = formData.repResponseTypeOfRep;
+    req.session.userCase.repResponseOrgName = formData.repResponseOrgName;
+    req.session.userCase.repResponseName = formData.repResponseName;
+
+    // validate form
     req.session.errors = this.form.getValidatorErrors(formData);
     if (req.session.errors.length > 0) {
-      const errorRedirectUrl = setUrlLanguage(req, PageUrls.REP_DETAILS);
-      return res.redirect(returnValidUrl(errorRedirectUrl));
+      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
+      return res.redirect(returnValidUrl(req.url));
     }
 
-    const nextPage = setUrlLanguage(req, PageUrls.REP_ADDRESS_ENTER_POSTCODE);
-    res.redirect(returnValidUrl(nextPage));
+    // TODO: save data
+
+    // redirect to next page
+    redirectToNextPageOrSave(req, res, PageUrls.REP_ADDRESS_POSTCODE);
   };
 
   public get = (req: AppRequest, res: Response): void => {
