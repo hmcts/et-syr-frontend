@@ -42,7 +42,7 @@ describe('RepAddressSelectController', () => {
       expect(response.render).toHaveBeenCalledWith(
         TranslationKeys.REP_ADDRESS_SELECT,
         expect.objectContaining({
-          cannotFindAddress: '/representative-address-details',
+          addressManualUrl: '/representative-address-manual',
         })
       );
       expect(request.session.userCase.repAddressTypes[0].label).toBe('Several addresses found');

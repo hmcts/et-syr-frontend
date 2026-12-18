@@ -56,7 +56,7 @@ describe('RepAddressPostcodeEnterController', () => {
             submit: saveAndContinueButton,
             saveForLater: saveForLaterButton,
           }),
-          liveOutsideUKLink: PageUrls.REP_ADDRESS_OUTSIDE_UK,
+          addressManualUrl: PageUrls.REP_ADDRESS_MANUAL,
         })
       );
     });

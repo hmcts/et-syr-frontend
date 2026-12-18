@@ -120,8 +120,8 @@ export const TranslationKeys = {
   REP_RESPONSE_TASK_LIST: 'representative-response-task-list',
   REP_DETAILS: 'representative-details',
   REP_ADDRESS_POSTCODE: 'representative-address-postcode',
-  REP_ADDRESS_OUTSIDE_UK: 'representative-address-outside-uk',
   REP_ADDRESS_SELECT: 'representative-address-select',
+  REP_ADDRESS_MANUAL: 'representative-address-manual',
   REP_ADDRESS_DETAILS: 'representative-address-details',
   REP_PHONE_NUMBER: 'representative-phone-number',
 } as const;
@@ -257,8 +257,8 @@ export const PageUrls = {
   REP_RESPONSE_TASK_LIST: '/representative-response-task-list',
   REP_DETAILS: '/representative-details',
   REP_ADDRESS_POSTCODE: '/representative-address-postcode',
-  REP_ADDRESS_OUTSIDE_UK: '/representative-address-outside-uk',
   REP_ADDRESS_SELECT: '/representative-address-select',
+  REP_ADDRESS_MANUAL: '/representative-address-manual',
   REP_ADDRESS_DETAILS: '/representative-address-details',
   REP_PHONE_NUMBER: '/representative-phone-number',
 } as const;

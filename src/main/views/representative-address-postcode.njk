@@ -20,9 +20,11 @@
         {% include "form/form.njk"%}
       {% endblock %}
 
+      {% if addressManualUrl %}
       <p class="govuk-body">
-        <a href="{{ liveOutsideUKLink }}" class="govuk-link" target="_self">{{ liveOutsideUK }}</a>
+        <a href="{{ addressManualUrl }}" class="govuk-link" target="_self">{{ liveOutsideUK }}</a>
       </p>
+      {% endif %}
     </div>
   </div>
 {% endblock %}
