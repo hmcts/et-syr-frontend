@@ -3,14 +3,18 @@ import { Response } from 'express';
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
 import { CaseWithId } from '../definitions/case';
-import { PageUrls, TranslationKeys } from '../definitions/constants';
+import { LoggerConstants, PageUrls, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { AnyRecord } from '../definitions/util-types';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
 import { setUrlLanguage } from '../helpers/LanguageHelper';
-import { checkFormData, redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
+import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
+import { returnValidUrl } from '../helpers/RouterHelpers';
+import { getLogger } from '../logger';
 import { isContentCharsOrLessAndNotEmpty, isFieldFilledIn } from '../validators/validator';
+
+const logger = getLogger('RepAddressDetailsController');
 
 export default class RepAddressDetailsController {
   private readonly form: Form;
@@ -70,7 +74,11 @@ export default class RepAddressDetailsController {
     req.session.userCase.repAddressPostCode = formData.repAddressPostCode;
 
     // validate form
-    checkFormData(req, res, this.form, formData);
+    req.session.errors = this.form.getValidatorErrors(formData);
+    if (req.session.errors.length > 0) {
+      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
+      return res.redirect(returnValidUrl(req.url));
+    }
 
     // TODO: endSubSection for CYA if needed
 
