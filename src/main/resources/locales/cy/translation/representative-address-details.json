@@ -1,0 +1,24 @@
+{
+  "title": "[W]Representative’s contact address",
+  "p1": "[W]We’ll send any correspondence to this address.",
+  "errors": {
+    "repAddressLine1": {
+      "required": "Nodwch eich cyfeiriad",
+      "tooLong": "Rhaid i linell 1 y cyfeiriad fod yn 100 o nodau neu’n llai"
+    },
+    "repAddressPostTown": {
+      "required": "Nodwch tref neu ddinas"
+    },
+    "repAddressCountry": {
+      "required": "Nodwch y wlad"
+    },
+    "hiddenErrorField": {
+      "sessionUserCase": "Achos y defnyddiwr heb ei ganfod yn y sesiwn",
+      "sessionUser": "Defnyddiwr heb ei ganfod yn y sesiwn",
+      "sessionRespondent": "Methu dod o hyd i’r cyfryw atebydd yn y sesiwn",
+      "userId": "Defnyddiwr annilys yn y sesiwn. Nid oes gan y defnyddiwr ID",
+      "respondentNotFound": "Methu dod o hyd i atebydd",
+      "api": "Mae gwall wedi digwydd yn y system, rhowch gynnig arall arni hwyrach ymlaen."
+    }
+  }
+}

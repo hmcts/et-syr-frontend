@@ -75,6 +75,8 @@ import OtherRespondentsEt3Controller from '../../controllers/OtherRespondentsEt3
 import PrepareAndSubmitHearingDocumentsController from '../../controllers/PrepareAndSubmitHearingDocumentsController';
 import ReasonableAdjustmentsController from '../../controllers/ReasonableAdjustmentsController';
 import RemoveFileController from '../../controllers/RemoveFileController';
+import RepAddressDetailsController from '../../controllers/RepAddressDetailsController';
+import RepAddressManualController from '../../controllers/RepAddressManualController';
 import RepAddressPostcodeController from '../../controllers/RepAddressPostcodeController';
 import RepAddressSelectController from '../../controllers/RepAddressSelectController';
 import RepCaseOverviewController from '../../controllers/RepCaseOverviewController';
@@ -419,6 +421,10 @@ export class Routes {
     app.post(PageUrls.REP_ADDRESS_POSTCODE, new RepAddressPostcodeController().post);
     app.get(PageUrls.REP_ADDRESS_SELECT, new RepAddressSelectController().get);
     app.post(PageUrls.REP_ADDRESS_SELECT, new RepAddressSelectController().post);
+    app.get(PageUrls.REP_ADDRESS_DETAILS, new RepAddressDetailsController().get);
+    app.post(PageUrls.REP_ADDRESS_DETAILS, new RepAddressDetailsController().post);
+    app.get(PageUrls.REP_ADDRESS_MANUAL, new RepAddressManualController().get);
+    app.post(PageUrls.REP_ADDRESS_MANUAL, new RepAddressManualController().post);
     app.get(
       Urls.INFO,
       infoRequestHandler({
