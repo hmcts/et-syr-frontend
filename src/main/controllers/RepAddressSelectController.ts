@@ -104,7 +104,7 @@ export default class RepAddressSelectController {
     assignAddresses(req.session.userCase, this.form.getFormFields());
     res.render(TranslationKeys.REP_ADDRESS_SELECT, {
       ...content,
-      cannotFindAddress: setUrlLanguage(req, PageUrls.REP_ADDRESS_DETAILS),
+      addressManualUrl: setUrlLanguage(req, PageUrls.REP_ADDRESS_MANUAL),
     });
   };
 }

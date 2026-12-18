@@ -60,7 +60,7 @@ export default class RepAddressPostcodeController {
     assignFormData(req.session.userCase, this.form.getFormFields());
     res.render(TranslationKeys.REP_ADDRESS_POSTCODE, {
       ...content,
-      liveOutsideUKLink: setUrlLanguage(req, PageUrls.REP_ADDRESS_OUTSIDE_UK),
+      addressManualUrl: setUrlLanguage(req, PageUrls.REP_ADDRESS_MANUAL),
     });
   };
 }
