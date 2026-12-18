@@ -86,6 +86,13 @@ export default class RepAddressManualController {
   };
 
   public get = (req: AppRequest, res: Response): void => {
+    // Remove postcode "required" error carried over from previous page
+    if (Array.isArray(req.session.errors)) {
+      req.session.errors = req.session.errors.filter(
+        err => !(err.propertyName === 'repAddressPostCode' && err.errorType === 'required')
+      );
+    }
+
     const content = getPageContent(req, this.repAddressManualContent, [
       TranslationKeys.COMMON,
       TranslationKeys.RESPONDENT_ENTER_ADDRESS,
