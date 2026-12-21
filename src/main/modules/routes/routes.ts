@@ -75,7 +75,10 @@ import OtherRespondentsEt3Controller from '../../controllers/OtherRespondentsEt3
 import PrepareAndSubmitHearingDocumentsController from '../../controllers/PrepareAndSubmitHearingDocumentsController';
 import ReasonableAdjustmentsController from '../../controllers/ReasonableAdjustmentsController';
 import RemoveFileController from '../../controllers/RemoveFileController';
-import RepAddressPostcodeEnterController from '../../controllers/RepAddressPostcodeEnterController';
+import RepAddressDetailsController from '../../controllers/RepAddressDetailsController';
+import RepAddressManualController from '../../controllers/RepAddressManualController';
+import RepAddressPostcodeController from '../../controllers/RepAddressPostcodeController';
+import RepAddressSelectController from '../../controllers/RepAddressSelectController';
 import RepCaseOverviewController from '../../controllers/RepCaseOverviewController';
 import RepDetailsController from '../../controllers/RepDetailsController';
 import RepResponseLandingController from '../../controllers/RepResponseLandingController';
@@ -414,8 +417,14 @@ export class Routes {
     app.get(PageUrls.REP_RESPONSE_TASK_LIST, new RepResponseTaskListController().get);
     app.get(PageUrls.REP_DETAILS, new RepDetailsController().get);
     app.post(PageUrls.REP_DETAILS, new RepDetailsController().post);
-    app.get(PageUrls.REP_ADDRESS_ENTER_POSTCODE, new RepAddressPostcodeEnterController().get);
-    app.post(PageUrls.REP_ADDRESS_ENTER_POSTCODE, new RepAddressPostcodeEnterController().post);
+    app.get(PageUrls.REP_ADDRESS_POSTCODE, new RepAddressPostcodeController().get);
+    app.post(PageUrls.REP_ADDRESS_POSTCODE, new RepAddressPostcodeController().post);
+    app.get(PageUrls.REP_ADDRESS_SELECT, new RepAddressSelectController().get);
+    app.post(PageUrls.REP_ADDRESS_SELECT, new RepAddressSelectController().post);
+    app.get(PageUrls.REP_ADDRESS_DETAILS, new RepAddressDetailsController().get);
+    app.post(PageUrls.REP_ADDRESS_DETAILS, new RepAddressDetailsController().post);
+    app.get(PageUrls.REP_ADDRESS_MANUAL, new RepAddressManualController().get);
+    app.post(PageUrls.REP_ADDRESS_MANUAL, new RepAddressManualController().post);
     app.get(
       Urls.INFO,
       infoRequestHandler({
