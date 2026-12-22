@@ -261,6 +261,7 @@ export const PageUrls = {
   REP_ADDRESS_MANUAL: '/representative-address-manual',
   REP_ADDRESS_DETAILS: '/representative-address-details',
   REP_PHONE_NUMBER: '/representative-phone-number',
+  REP_CHECK_YOUR_ANSWERS_CONTACT: '/representative-check-your-answers-contact-details',
 } as const;
 
 export const InterceptPaths = {
