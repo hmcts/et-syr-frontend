@@ -10,7 +10,7 @@ const buttonClass = 'govuk-button';
 const expectedTitle = 'Representative’s details';
 const expectedP1 = 'All correspondence about the case will be sent to the representative and not the respondent.';
 const expectedDropdownLabel = 'Type of representative';
-const expectedOrgNameLabel = "Name of the representative's organisation (optional)";
+const expectedOrgNameLabel = 'Name of the representative’s organisation (optional)';
 const expectedRepNameLabel = 'Representative’s name';
 
 let htmlRes: Document;

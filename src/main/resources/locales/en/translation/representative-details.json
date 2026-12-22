@@ -12,14 +12,14 @@
   "privateIndividual": "Private individual",
   "tradeAssociation": "Trade association",
   "other": "Other",
-  "representativeOrgName": "Name of the representative's organisation (optional)",
+  "representativeOrgName": "Name of the representative’s organisation (optional)",
   "representativeName": "Representative’s name",
   "errors": {
     "repResponseTypeOfRep": {
       "required": "Select a type of representative"
     },
     "repResponseName": {
-      "required": "Enter the representative's name"
+      "required": "Enter the representative’s name"
     }
   }
 }
