@@ -18,7 +18,7 @@ describe('Representative Details Controller', () => {
   describe('get()', () => {
     it('should render the Representative Details page', () => {
       controller.get(request, response);
-      expect(response.render).toHaveBeenCalledWith(TranslationKeys.REP_DETAILS, expect.objectContaining({ PageUrls }));
+      expect(response.render).toHaveBeenCalledWith(TranslationKeys.REP_COMMON, expect.objectContaining({ PageUrls }));
     });
 
     it('should render with existing session data pre-populated', () => {
@@ -32,7 +32,7 @@ describe('Representative Details Controller', () => {
 
       controller.get(request, response);
 
-      expect(response.render).toHaveBeenCalledWith(TranslationKeys.REP_DETAILS, expect.objectContaining({ PageUrls }));
+      expect(response.render).toHaveBeenCalledWith(TranslationKeys.REP_COMMON, expect.objectContaining({ PageUrls }));
     });
   });
 

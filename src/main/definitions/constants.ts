@@ -118,6 +118,7 @@ export const TranslationKeys = {
   REP_CASE_OVERVIEW: 'representative-case-overview',
   REP_RESPONSE_LANDING: 'representative-response-landing',
   REP_RESPONSE_TASK_LIST: 'representative-response-task-list',
+  REP_COMMON: 'representative-common',
   REP_DETAILS: 'representative-details',
   REP_ADDRESS_POSTCODE: 'representative-address-postcode',
   REP_ADDRESS_SELECT: 'representative-address-select',

@@ -63,7 +63,7 @@ export default class RepPhoneNumberController {
       TranslationKeys.REP_PHONE_NUMBER,
     ]);
     assignFormData(req.session.userCase, this.form.getFormFields());
-    res.render(TranslationKeys.REP_DETAILS, {
+    res.render(TranslationKeys.REP_COMMON, {
       ...content,
     });
   };
