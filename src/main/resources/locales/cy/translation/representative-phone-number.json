@@ -3,7 +3,7 @@
   "p1": "[W]We’ll use this to contact you if we have any questions about your response",
   "phoneNumber": "[W]Enter your mobile or home phone number",
   "errors": {
-    "phoneNumber": {
+    "repPhoneNumber": {
       "invalidPhoneNumber": "[W]Enter a UK telephone number, like 01632 960 001, 07700 900 982 or +44 808 157 0192"
     }
   }
