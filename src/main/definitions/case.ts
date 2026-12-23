@@ -225,6 +225,7 @@ export interface RespondentET3Model extends ET3VettingCommonTypes {
   repAddressCounty?: string;
   repAddressPostCode?: string;
   repAddressCountry?: string;
+  repPhoneNumber?: string;
 }
 
 export interface RespondentApiModel {

@@ -118,6 +118,7 @@ export const TranslationKeys = {
   REP_CASE_OVERVIEW: 'representative-case-overview',
   REP_RESPONSE_LANDING: 'representative-response-landing',
   REP_RESPONSE_TASK_LIST: 'representative-response-task-list',
+  REP_COMMON: 'representative-common',
   REP_DETAILS: 'representative-details',
   REP_ADDRESS_POSTCODE: 'representative-address-postcode',
   REP_ADDRESS_SELECT: 'representative-address-select',
@@ -261,6 +262,7 @@ export const PageUrls = {
   REP_ADDRESS_MANUAL: '/representative-address-manual',
   REP_ADDRESS_DETAILS: '/representative-address-details',
   REP_PHONE_NUMBER: '/representative-phone-number',
+  REP_CHECK_YOUR_ANSWERS_CONTACT: '/representative-check-your-answers-contact-details',
 } as const;
 
 export const InterceptPaths = {
