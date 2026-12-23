@@ -1,0 +1,18 @@
+{
+  "title": "[W]Select an address",
+  "errors": {
+    "repAddressTypes": {
+      "required": "Dewiswch",
+      "selectedAddressNotFound": "Ni ddaethpwyd o hyd i’r cyfeiriad a ddewiswyd",
+      "addressNotSelected": "Dewiswch gyfeiriad"
+    },
+    "hiddenErrorField": {
+      "sessionUserCase": "Achos y defnyddiwr heb ei ganfod yn y sesiwn",
+      "sessionUser": "Defnyddiwr heb ei ganfod yn y sesiwn",
+      "sessionRespondent": "Methu dod o hyd i’r cyfryw atebydd yn y sesiwn",
+      "userId": "Defnyddiwr annilys yn y sesiwn. Nid oes gan y defnyddiwr ID",
+      "respondentNotFound": "Methu dod o hyd i atebydd",
+      "api": "Mae gwall wedi digwydd yn y system, rhowch gynnig arall arni hwyrach ymlaen."
+    }
+  }
+}

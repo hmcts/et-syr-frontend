@@ -1,0 +1,10 @@
+{
+  "title": "Representative’s contact phone number (optional)",
+  "p1": "We’ll use this to contact you if we have any questions about your response",
+  "phoneNumber": "Enter your mobile or home phone number",
+  "errors": {
+    "repPhoneNumber": {
+      "invalidPhoneNumber": "Enter a UK telephone number, like 01632 960 001, 07700 900 982 or +44 808 157 0192"
+    }
+  }
+}
