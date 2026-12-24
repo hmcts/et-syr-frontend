@@ -34,7 +34,7 @@ export default class RepPhoneNumberController {
   }
 
   public post = (req: AppRequest, res: Response): void => {
-    updateRepForm(req, res, this.form, PageUrls.REP_ADDRESS_SELECT);
+    updateRepForm(req, res, this.form, PageUrls.REP_CHECK_YOUR_ANSWERS_CONTACT);
   };
 
   public get = (req: AppRequest, res: Response): void => {
