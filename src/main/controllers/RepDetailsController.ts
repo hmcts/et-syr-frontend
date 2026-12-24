@@ -3,17 +3,13 @@ import { Response } from 'express';
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
 import { CaseWithId } from '../definitions/case';
-import { LoggerConstants, PageUrls, RepResponseTypeOfRep, TranslationKeys } from '../definitions/constants';
+import { PageUrls, RepResponseTypeOfRep, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { AnyRecord } from '../definitions/util-types';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
-import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
-import { returnValidUrl } from '../helpers/RouterHelpers';
-import { getLogger } from '../logger';
+import { redirectToNextPageOrSave, validateAndRedirectError } from '../helpers/RepResponseHelper';
 import { isFieldFilledIn, isOptionSelected } from '../validators/validator';
-
-const logger = getLogger('RepDetailsController');
 
 export default class RepDetailsController {
   private readonly form: Form;
@@ -74,10 +70,8 @@ export default class RepDetailsController {
     req.session.userCase.repResponseName = formData.repResponseName;
 
     // validate form
-    req.session.errors = this.form.getValidatorErrors(formData);
-    if (req.session.errors.length > 0) {
-      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
-      return res.redirect(returnValidUrl(req.url));
+    if (validateAndRedirectError(req, res, this.form, formData)) {
+      return;
     }
 
     // TODO: save data

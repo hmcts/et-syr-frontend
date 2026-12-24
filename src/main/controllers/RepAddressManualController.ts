@@ -4,15 +4,11 @@ import { Form } from '../components/form';
 import { repAddressForm } from '../definitions/address';
 import { AppRequest } from '../definitions/appRequest';
 import { CaseWithId } from '../definitions/case';
-import { LoggerConstants, PageUrls, TranslationKeys } from '../definitions/constants';
+import { PageUrls, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
-import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
-import { returnValidUrl } from '../helpers/RouterHelpers';
-import { getLogger } from '../logger';
-
-const logger = getLogger('RepAddressManualController');
+import { redirectToNextPageOrSave, validateAndRedirectError } from '../helpers/RepResponseHelper';
 
 export default class RepAddressManualController {
   private readonly form: Form;
@@ -37,10 +33,8 @@ export default class RepAddressManualController {
     req.session.userCase.repAddressPostCode = formData.repAddressPostCode;
 
     // validate form
-    req.session.errors = this.form.getValidatorErrors(formData);
-    if (req.session.errors.length > 0) {
-      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
-      return res.redirect(returnValidUrl(req.url));
+    if (validateAndRedirectError(req, res, this.form, formData)) {
+      return;
     }
 
     // TODO: save data

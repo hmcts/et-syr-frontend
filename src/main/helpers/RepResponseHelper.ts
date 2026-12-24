@@ -9,9 +9,9 @@ import { getLogger } from '../logger';
 import { setUrlLanguage } from './LanguageHelper';
 import { returnNextPage, returnValidUrl } from './RouterHelpers';
 
-const logger = getLogger('RepAddressHelper');
+const logger = getLogger('RepResponseHelper');
 
-export const validateAndRedirectOnError = (
+export const validateAndRedirectError = (
   req: AppRequest,
   res: Response,
   form: Form,

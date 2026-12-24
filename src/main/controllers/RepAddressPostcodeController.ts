@@ -9,7 +9,7 @@ import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios
 import { AnyRecord } from '../definitions/util-types';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
 import { setUrlLanguage } from '../helpers/LanguageHelper';
-import { redirectToNextPageOrSave, validateAndRedirectOnError } from '../helpers/RepResponseHelper';
+import { redirectToNextPageOrSave, validateAndRedirectError } from '../helpers/RepResponseHelper';
 import { isValidUKPostcode } from '../validators/address_validator';
 
 export default class RepAddressPostcodeController {
@@ -43,7 +43,7 @@ export default class RepAddressPostcodeController {
     req.session.userCase.repAddressPostCode = formData.repAddressPostCode;
 
     // validate form
-    if (validateAndRedirectOnError(req, res, this.form, formData)) {
+    if (validateAndRedirectError(req, res, this.form, formData)) {
       return;
     }
 
