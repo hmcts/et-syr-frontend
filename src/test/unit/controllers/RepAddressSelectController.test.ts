@@ -31,6 +31,7 @@ describe('RepAddressSelectController', () => {
         },
       },
     });
+    request.url = PageUrls.REP_ADDRESS_SELECT;
   });
 
   describe('GET method', () => {
