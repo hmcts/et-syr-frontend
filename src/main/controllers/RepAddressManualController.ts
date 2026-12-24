@@ -3,12 +3,11 @@ import { Response } from 'express';
 import { Form } from '../components/form';
 import { repAddressForm } from '../definitions/address';
 import { AppRequest } from '../definitions/appRequest';
-import { CaseWithId } from '../definitions/case';
 import { PageUrls, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
-import { redirectToNextPageOrSave, validateAndRedirectError } from '../helpers/RepResponseHelper';
+import { updateRepForm } from '../helpers/RepResponseHelper';
 
 export default class RepAddressManualController {
   private readonly form: Form;
@@ -22,25 +21,8 @@ export default class RepAddressManualController {
     this.form = new Form(<FormFields>this.repAddressManualContent.fields);
   }
 
-  public post = async (req: AppRequest, res: Response): Promise<void> => {
-    const formData = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
-
-    // set userCase
-    req.session.userCase.repAddressLine1 = formData.repAddressLine1;
-    req.session.userCase.repAddressLine2 = formData.repAddressLine2;
-    req.session.userCase.repAddressPostTown = formData.repAddressPostTown;
-    req.session.userCase.repAddressCountry = formData.repAddressCountry;
-    req.session.userCase.repAddressPostCode = formData.repAddressPostCode;
-
-    // validate form
-    if (validateAndRedirectError(req, res, this.form, formData)) {
-      return;
-    }
-
-    // TODO: save data
-
-    // redirect to next page
-    redirectToNextPageOrSave(req, res, PageUrls.REP_PHONE_NUMBER);
+  public post = (req: AppRequest, res: Response): void => {
+    updateRepForm(req, res, this.form, PageUrls.REP_PHONE_NUMBER);
   };
 
   public get = (req: AppRequest, res: Response): void => {

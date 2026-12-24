@@ -4,7 +4,7 @@ import { getAddressesForPostcode } from '../address';
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
 import { CaseWithId } from '../definitions/case';
-import { FormFieldNames, PageUrls, TranslationKeys, ValidationErrors } from '../definitions/constants';
+import { FormFieldNames, LoggerConstants, PageUrls, TranslationKeys, ValidationErrors } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { AnyRecord } from '../definitions/util-types';
@@ -12,12 +12,15 @@ import { getAddressTypesFromResponse } from '../helpers/AddressHelper';
 import { convertJsonArrayToTitleCase } from '../helpers/CaseHelpers';
 import { assignAddresses, getPageContent } from '../helpers/FormHelper';
 import { setUrlLanguage } from '../helpers/LanguageHelper';
-import { redirectToNextPageOrSave, validateAndRedirectError } from '../helpers/RepResponseHelper';
+import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
 import { returnValidUrl } from '../helpers/RouterHelpers';
+import { getLogger } from '../logger';
 import ErrorUtils from '../utils/ErrorUtils';
 import NumberUtils from '../utils/NumberUtils';
 import StringUtils from '../utils/StringUtils';
 import { isOptionSelected } from '../validators/validator';
+
+const logger = getLogger('RepAddressSelectController');
 
 export default class RepAddressSelectController {
   private readonly form: Form;
@@ -44,12 +47,13 @@ export default class RepAddressSelectController {
     const formData = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
 
     // validate form
-    if (validateAndRedirectError(req, res, this.form, formData)) {
-      return;
+    req.session.errors = this.form.getValidatorErrors(formData);
+    if (req.session.errors.length > 0) {
+      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
+      return res.redirect(returnValidUrl(req.url));
     }
 
     // get selected address index
-    const errorRedirectUrl = setUrlLanguage(req, PageUrls.REP_ADDRESS_SELECT);
     const selectedAddressIndex = formData?.repAddressTypes?.toString();
     if (NumberUtils.isNonNumericValue(selectedAddressIndex) && selectedAddressIndex !== '0') {
       ErrorUtils.setManualErrorToRequestSessionWithRemovingExistingErrors(
@@ -57,7 +61,7 @@ export default class RepAddressSelectController {
         ValidationErrors.ADDRESS_NOT_SELECTED,
         'repAddressTypes'
       );
-      return res.redirect(returnValidUrl(errorRedirectUrl));
+      return res.redirect(returnValidUrl(req.url));
     }
 
     // get selected address
@@ -70,7 +74,7 @@ export default class RepAddressSelectController {
         ValidationErrors.SELECTED_ADDRESS_NOT_FOUND,
         FormFieldNames.GENERIC_FORM_FIELDS.HIDDEN_ERROR_FIELD
       );
-      return res.redirect(returnValidUrl(errorRedirectUrl));
+      return res.redirect(returnValidUrl(req.url));
     }
 
     // set userCase
