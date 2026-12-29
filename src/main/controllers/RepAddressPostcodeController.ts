@@ -2,19 +2,14 @@ import { Response } from 'express';
 
 import { Form } from '../components/form';
 import { AppRequest } from '../definitions/appRequest';
-import { CaseWithId } from '../definitions/case';
-import { LoggerConstants, PageUrls, TranslationKeys } from '../definitions/constants';
+import { PageUrls, TranslationKeys } from '../definitions/constants';
 import { FormContent, FormFields } from '../definitions/form';
 import { saveAndContinueButton, saveForLaterButton } from '../definitions/radios';
 import { AnyRecord } from '../definitions/util-types';
 import { assignFormData, getPageContent } from '../helpers/FormHelper';
 import { setUrlLanguage } from '../helpers/LanguageHelper';
-import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
-import { returnValidUrl } from '../helpers/RouterHelpers';
-import { getLogger } from '../logger';
+import { updateRepForm } from '../helpers/RepResponseHelper';
 import { isValidUKPostcode } from '../validators/address_validator';
-
-const logger = getLogger('RepAddressPostcodeController');
 
 export default class RepAddressPostcodeController {
   private readonly form: Form;
@@ -40,23 +35,8 @@ export default class RepAddressPostcodeController {
     this.form = new Form(<FormFields>this.repPostcodeContent.fields);
   }
 
-  public post = async (req: AppRequest, res: Response): Promise<void> => {
-    const formData = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
-
-    // set userCase
-    req.session.userCase.repAddressPostCode = formData.repAddressPostCode;
-
-    // validate form
-    req.session.errors = this.form.getValidatorErrors(formData);
-    if (req.session.errors.length > 0) {
-      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
-      return res.redirect(returnValidUrl(req.url));
-    }
-
-    // TODO: save data
-
-    // redirect to next page
-    redirectToNextPageOrSave(req, res, PageUrls.REP_ADDRESS_SELECT);
+  public post = (req: AppRequest, res: Response): void => {
+    updateRepForm(req, res, this.form, PageUrls.REP_ADDRESS_SELECT);
   };
 
   public get = (req: AppRequest, res: Response): void => {
