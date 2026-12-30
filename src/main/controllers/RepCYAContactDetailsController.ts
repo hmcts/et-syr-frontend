@@ -1,15 +1,17 @@
 import { Response } from 'express';
 
 import { AppRequest } from '../definitions/appRequest';
-import { YesOrNo } from '../definitions/case';
-import { InterceptPaths, PageUrls, TranslationKeys } from '../definitions/constants';
-import { ET3HubLinkNames, LinkStatus } from '../definitions/links';
+import { CaseWithId } from '../definitions/case';
+import { InterceptPaths, LoggerConstants, PageUrls, TranslationKeys } from '../definitions/constants';
 import { AnyRecord } from '../definitions/util-types';
-import { conditionalRedirect } from '../helpers/RouterHelpers';
+import { redirectToNextPageOrSave } from '../helpers/RepResponseHelper';
+import { returnValidUrl } from '../helpers/RouterHelpers';
 import { getRepCYASection1 } from '../helpers/controller/RepCYAHelper';
-import ET3Util from '../utils/ET3Util';
+import { getLogger } from '../logger';
 
 import BaseCYAController from './BaseCYAController';
+
+const logger = getLogger('RepCYAContactDetailsController');
 
 export default class RepCYAContactDetailsController extends BaseCYAController {
   constructor() {
@@ -17,19 +19,22 @@ export default class RepCYAContactDetailsController extends BaseCYAController {
   }
 
   public post = async (req: AppRequest, res: Response): Promise<void> => {
-    const linkStatus = conditionalRedirect(req, this.form.getFormFields(), YesOrNo.YES)
-      ? LinkStatus.COMPLETED
-      : LinkStatus.IN_PROGRESS_CYA;
+    const formData = this.form.getParsedBody<CaseWithId>(req.body, this.form.getFormFields());
 
-    // TODO: Save data
-    await ET3Util.updateET3ResponseWithET3Form(
-      req,
-      res,
-      this.form,
-      ET3HubLinkNames.ContactDetails,
-      linkStatus,
-      PageUrls.HEARING_PREFERENCES
-    );
+    // set userCase
+    req.session.userCase.repPhoneNumber = formData.repPhoneNumber;
+
+    // validate form
+    req.session.errors = this.form.getValidatorErrors(formData);
+    if (req.session.errors.length > 0) {
+      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
+      return res.redirect(returnValidUrl(req.url));
+    }
+
+    // TODO: save data
+
+    // redirect to next page
+    redirectToNextPageOrSave(req, res, PageUrls.REP_COMMUNICATIONS_PREFERENCE);
   };
 
   public get = (req: AppRequest, res: Response): void => {
@@ -41,7 +46,7 @@ export default class RepCYAContactDetailsController extends BaseCYAController {
     res.render(TranslationKeys.REP_CYA_COMMON, {
       ...translations,
       form: this.formContent,
-      et3ResponseSection1: getRepCYASection1(req, InterceptPaths.CONTACT_DETAILS_CHANGE),
+      et3ResponseSection1: getRepCYASection1(req, InterceptPaths.REP_CONTACT_DETAILS_CHANGE),
       subheading: translations.repContactDetails.sectionHeading,
       hideContactUs: true,
     });

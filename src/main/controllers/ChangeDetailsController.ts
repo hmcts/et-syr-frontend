@@ -44,6 +44,10 @@ export default class ChangeDetailsController {
     else if (req.query.redirect === RedirectKeys.ANSWERS) {
       req.session.returnUrl = setCheckAnswersLanguage(req, PageUrls.CHECK_YOUR_ANSWERS_ET3);
       redirectUrl = req.url.replace(InterceptPaths.ANSWERS_CHANGE, languageParam);
+    } // rep contact details
+    else if (req.query.redirect === RedirectKeys.REP_CONTACT_DETAILS) {
+      req.session.returnUrl = setCheckAnswersLanguage(req, PageUrls.REP_CYA_CONTACT_DETAILS);
+      redirectUrl = req.url.replace(InterceptPaths.REP_CONTACT_DETAILS_CHANGE, languageParam);
     } else {
       return res.redirect(ErrorPages.NOT_FOUND);
     }

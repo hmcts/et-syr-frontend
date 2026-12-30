@@ -264,6 +264,7 @@ export const PageUrls = {
   REP_ADDRESS_DETAILS: '/representative-address-details',
   REP_PHONE_NUMBER: '/representative-phone-number',
   REP_CYA_CONTACT_DETAILS: '/representative-check-your-answers-contact-details',
+  REP_COMMUNICATIONS_PREFERENCE: '/representative-communications-preference',
 } as const;
 
 export const InterceptPaths = {
@@ -277,6 +278,7 @@ export const InterceptPaths = {
   PAY_PENSION_BENEFITS_CHANGE: '/change?redirect=pay-pension-benefit-details',
   CONTEST_CLAIM_CHANGE: '/change?redirect=contest-claim',
   EMPLOYERS_CONTRACT_CLAIM_CHANGE: '/change?redirect=employers-contract-claim',
+  REP_CONTACT_DETAILS_CHANGE: '/change?redirect=rep-contact-details',
   SUBMIT_CASE: '/submitDraftCase',
   REMOVE_FILE: '/remove-uploaded-file',
   // Contact Tribunal
@@ -298,6 +300,7 @@ export const RedirectKeys = {
   CONTEST_CLAIM: 'contest-claim',
   EMPLOYERS_CONTRACT_CLAIM: 'employers-contract-claim',
   ANSWERS: 'answers',
+  REP_CONTACT_DETAILS: 'rep-contact-details',
 };
 
 export const ErrorPages = {
