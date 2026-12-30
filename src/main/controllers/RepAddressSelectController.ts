@@ -48,10 +48,9 @@ export default class RepAddressSelectController {
 
     // validate form
     req.session.errors = this.form.getValidatorErrors(formData);
-    const errorRedirectUrl = setUrlLanguage(req, PageUrls.REP_ADDRESS_SELECT);
     if (req.session.errors.length > 0) {
-      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + 'Case Id: ' + req.session?.userCase?.id);
-      return res.redirect(returnValidUrl(errorRedirectUrl));
+      logger.error(LoggerConstants.ERROR_FORM_INVALID_DATA + ' Form: ' + this.form);
+      return res.redirect(returnValidUrl(req.url));
     }
 
     // get selected address index
@@ -62,7 +61,7 @@ export default class RepAddressSelectController {
         ValidationErrors.ADDRESS_NOT_SELECTED,
         'repAddressTypes'
       );
-      return res.redirect(returnValidUrl(errorRedirectUrl));
+      return res.redirect(returnValidUrl(req.url));
     }
 
     // get selected address
@@ -75,7 +74,7 @@ export default class RepAddressSelectController {
         ValidationErrors.SELECTED_ADDRESS_NOT_FOUND,
         FormFieldNames.GENERIC_FORM_FIELDS.HIDDEN_ERROR_FIELD
       );
-      return res.redirect(returnValidUrl(errorRedirectUrl));
+      return res.redirect(returnValidUrl(req.url));
     }
 
     // set userCase

@@ -1,40 +1,24 @@
 import RepAddressPostcodeController from '../../../main/controllers/RepAddressPostcodeController';
 import { PageUrls, TranslationKeys } from '../../../main/definitions/constants';
 import { saveAndContinueButton, saveForLaterButton } from '../../../main/definitions/radios';
-import { isValidUKPostcode } from '../../../main/validators/address_validator';
 import { mockRequest } from '../mocks/mockRequest';
 import { mockResponse } from '../mocks/mockResponse';
-
-jest.mock('../../../main/helpers/CaseHelpers');
-jest.mock('../../../main/validators/address_validator');
 
 describe('RepAddressPostcodeEnterController', () => {
   let controller: RepAddressPostcodeController;
   let response: ReturnType<typeof mockResponse>;
   let request: ReturnType<typeof mockRequest>;
-  let translationMock: Record<string, string>;
 
   beforeEach(() => {
     controller = new RepAddressPostcodeController();
     response = mockResponse();
     request = mockRequest({});
     request.url = PageUrls.REP_ADDRESS_POSTCODE;
-
-    translationMock = {
-      enterPostcode: 'Enter postcode',
-      findAddress: 'Find address',
-    };
-
-    // Mock translation function
-    (request.t as unknown as jest.Mock).mockReturnValue(translationMock);
-
-    // Mock validator
-    (isValidUKPostcode as jest.Mock).mockReturnValue(true);
   });
 
   describe('GET method', () => {
-    it('should render the Representative Enter Postcode page with the correct form content', async () => {
-      await controller.get(request, response);
+    it('should render the Representative Enter Postcode page with the correct form content', () => {
+      controller.get(request, response);
 
       expect(response.render).toHaveBeenCalledWith(
         TranslationKeys.REP_ADDRESS_POSTCODE,
@@ -44,13 +28,13 @@ describe('RepAddressPostcodeEnterController', () => {
               repAddressPostCode: expect.objectContaining({
                 id: 'repAddressPostCode',
                 type: 'text',
-                label: expect.any(Function), // Label is a function
+                label: expect.any(Function),
                 classes: 'govuk-!-width-one-half',
                 attributes: expect.objectContaining({
                   maxLength: 14,
                   autocomplete: 'postal-code',
                 }),
-                validator: expect.any(Function), // Validator is a function
+                validator: expect.any(Function),
               }),
             }),
             submit: saveAndContinueButton,
@@ -63,39 +47,42 @@ describe('RepAddressPostcodeEnterController', () => {
   });
 
   describe('POST method', () => {
-    it('should redirect to select address page when isValidUKPostcode is false', async () => {
-      (isValidUKPostcode as jest.Mock).mockReturnValue(false);
+    it('should redirect to select address page when isValidUKPostcode is false', () => {
       request.body = {
         repAddressPostCode: 'SW1A 1AA',
       };
 
-      await controller.post(request, response);
+      controller.post(request, response);
 
       expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_SELECT);
+      expect(request.session.errors).toHaveLength(0);
       expect(request.session.userCase.repAddressPostCode).toBe('SW1A 1AA');
     });
 
-    it('should redirect to postcode page when isValidUKPostcode is true', async () => {
-      (isValidUKPostcode as jest.Mock).mockReturnValue(true);
+    it('should redirect to postcode page when repAddressPostCode is empty', () => {
       request.body = {
-        repAddressPostCode: 'SW1A 1AA',
+        repAddressPostCode: '',
       };
 
-      await controller.post(request, response);
+      controller.post(request, response);
 
       expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_POSTCODE);
-      expect(request.session.userCase.repAddressPostCode).toBe('SW1A 1AA');
+      expect(request.session.errors).toHaveLength(1);
+      expect(request.session.errors).toEqual([{ propertyName: 'repAddressPostCode', errorType: 'required' }]);
+      expect(request.session.userCase.repAddressPostCode).toBeUndefined();
     });
 
-    it('should handle invalid postcode data by calling the validator', async () => {
+    it('should redirect to postcode page when repAddressPostCode is invalid', () => {
       request.body = {
         repAddressPostCode: '123456789009876543211234567890',
       };
 
-      await controller.post(request, response);
+      controller.post(request, response);
 
+      expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_ADDRESS_POSTCODE);
       expect(request.session.errors).toHaveLength(1);
-      expect(request.session.userCase.repAddressPostCode).toBe('123456789009876543211234567890');
+      expect(request.session.errors).toEqual([{ propertyName: 'repAddressPostCode', errorType: 'invalid' }]);
+      expect(request.session.userCase.repAddressPostCode).toBeUndefined();
     });
   });
 });

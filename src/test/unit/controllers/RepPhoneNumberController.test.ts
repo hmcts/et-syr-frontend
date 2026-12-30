@@ -37,6 +37,7 @@ describe('RepPhoneNumberController', () => {
       controller.post(request, response);
 
       expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_CHECK_YOUR_ANSWERS_CONTACT);
+      expect(request.session.userCase.repPhoneNumber).toBe('01234567890');
     });
 
     it('should redirect to same page when phone number is invalid', () => {
@@ -50,6 +51,7 @@ describe('RepPhoneNumberController', () => {
       controller.post(request, response);
 
       expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_PHONE_NUMBER);
+      expect(request.session.userCase.repPhoneNumber).toBeUndefined();
       expect(request.session.errors).toEqual([{ propertyName: 'repPhoneNumber', errorType: 'invalidPhoneNumber' }]);
     });
   });
