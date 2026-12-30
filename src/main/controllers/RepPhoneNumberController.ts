@@ -54,7 +54,7 @@ export default class RepPhoneNumberController {
     // TODO: save data
 
     // redirect to next page
-    redirectToNextPageOrSave(req, res, PageUrls.REP_CHECK_YOUR_ANSWERS_CONTACT); // TODO: next page
+    redirectToNextPageOrSave(req, res, PageUrls.REP_CYA_CONTACT_DETAILS);
   };
 
   public get = (req: AppRequest, res: Response): void => {

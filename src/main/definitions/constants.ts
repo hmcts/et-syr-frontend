@@ -125,6 +125,7 @@ export const TranslationKeys = {
   REP_ADDRESS_MANUAL: 'representative-address-manual',
   REP_ADDRESS_DETAILS: 'representative-address-details',
   REP_PHONE_NUMBER: 'representative-phone-number',
+  REP_CYA_COMMON: 'representative-check-your-answers-common',
 } as const;
 
 export const FEATURE_FLAGS = {
@@ -262,7 +263,7 @@ export const PageUrls = {
   REP_ADDRESS_MANUAL: '/representative-address-manual',
   REP_ADDRESS_DETAILS: '/representative-address-details',
   REP_PHONE_NUMBER: '/representative-phone-number',
-  REP_CHECK_YOUR_ANSWERS_CONTACT: '/representative-check-your-answers-contact-details',
+  REP_CYA_CONTACT_DETAILS: '/representative-check-your-answers-contact-details',
 } as const;
 
 export const InterceptPaths = {

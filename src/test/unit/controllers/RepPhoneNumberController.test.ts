@@ -36,7 +36,7 @@ describe('RepPhoneNumberController', () => {
 
       controller.post(request, response);
 
-      expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_CHECK_YOUR_ANSWERS_CONTACT);
+      expect(response.redirect).toHaveBeenCalledWith(PageUrls.REP_CYA_CONTACT_DETAILS);
     });
 
     it('should redirect to same page when phone number is invalid', () => {

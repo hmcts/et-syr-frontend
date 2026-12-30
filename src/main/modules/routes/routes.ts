@@ -79,6 +79,7 @@ import RepAddressDetailsController from '../../controllers/RepAddressDetailsCont
 import RepAddressManualController from '../../controllers/RepAddressManualController';
 import RepAddressPostcodeController from '../../controllers/RepAddressPostcodeController';
 import RepAddressSelectController from '../../controllers/RepAddressSelectController';
+import RepCYAContactDetailsController from '../../controllers/RepCYAContactDetailsController';
 import RepCaseOverviewController from '../../controllers/RepCaseOverviewController';
 import RepDetailsController from '../../controllers/RepDetailsController';
 import RepPhoneNumberController from '../../controllers/RepPhoneNumberController';
@@ -428,6 +429,8 @@ export class Routes {
     app.post(PageUrls.REP_ADDRESS_MANUAL, new RepAddressManualController().post);
     app.get(PageUrls.REP_PHONE_NUMBER, new RepPhoneNumberController().get);
     app.post(PageUrls.REP_PHONE_NUMBER, new RepPhoneNumberController().post);
+    app.get(PageUrls.REP_CYA_CONTACT_DETAILS, new RepCYAContactDetailsController().get);
+    app.post(PageUrls.REP_CYA_CONTACT_DETAILS, new RepCYAContactDetailsController().post);
     app.get(
       Urls.INFO,
       infoRequestHandler({
